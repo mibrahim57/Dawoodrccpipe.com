@@ -1,0 +1,17 @@
+name = "dawood-pipe-assistant"
+main = "src/index.ts"
+compatibility_date = "2025-06-01"
+
+# Non-secret settings. ANTHROPIC_API_KEY is a secret: set it with
+#   npx wrangler secret put ANTHROPIC_API_KEY
+[vars]
+ASSISTANT_MODEL = "claude-haiku-4-5"
+
+# Optional: platform-enforced burst limit (period must be 10 or 60 seconds).
+# Uncomment to enable; the 20-per-10-minutes limit in code applies either way.
+# [[ratelimits]]
+# name = "RATE_LIMITER"
+# namespace_id = "1001"
+#   [ratelimits.simple]
+#   limit = 6
+#   period = 60
