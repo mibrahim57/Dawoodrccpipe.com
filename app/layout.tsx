@@ -1,15 +1,42 @@
-import type { Metadata } from "next";
-import Script from "next/script";
+import type { Metadata, Viewport } from "next";
+import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+  display: "swap"
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-dm-sans",
+  display: "swap"
+});
+
+function assistantOrigin(): string {
+  const url = process.env.NEXT_PUBLIC_ASSISTANT_URL;
+  if (!url) return "";
+  try {
+    return new URL(url).origin;
+  } catch {
+    return "";
+  }
+}
+
+const isDev = process.env.NODE_ENV !== "production";
 
 const contentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "script-src-attr 'none'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "img-src 'self' https://images.unsplash.com data:",
-  "font-src 'self' https://fonts.gstatic.com",
-  "connect-src 'self' https://formspree.io",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  `connect-src 'self' https://formspree.io${assistantOrigin() ? ` ${assistantOrigin()}` : ""}${isDev ? " ws:" : ""}`,
   "form-action https://formspree.io",
   "object-src 'none'",
   "base-uri 'none'",
@@ -17,13 +44,17 @@ const contentSecurityPolicy = [
   "media-src 'none'",
   "worker-src 'none'",
   "manifest-src 'self'",
-  "upgrade-insecure-requests"
+  ...(isDev ? [] : ["upgrade-insecure-requests"])
 ].join("; ");
 
-const threeJsIntegrity =
-  "sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu";
+const description =
+  "Dawood RCC Pipe – ASTM C-76 Class II, III & IV RCC pipes, 12\" to 48\", manufactured in Karachi since 1967. Storm drains, sewerage, culverts and cable ducts across Pakistan.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://dawoodrccpipe.com"),
+  title: "Dawood RCC Pipe | ASTM C-76 RCC Pipes, Karachi Since 1967",
+  description,
+  alternates: { canonical: "/" },
   icons: {
     icon: [
       { url: "/favicon-d.png", type: "image/png", sizes: "32x32" },
@@ -31,9 +62,38 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/apple-touch-icon-d.png", sizes: "180x180" }]
   },
-  title: "Dawood RCC Pipe | Pakistan's Infrastructure Since 1967",
-  description:
-    "Pakistan's most trusted RCC concrete pipe manufacturer. 57+ years, Karachi. NHA, WAPDA, CDA approved. Exporting to Middle East, Africa, Central Asia."
+  openGraph: {
+    type: "website",
+    url: "https://dawoodrccpipe.com/",
+    siteName: "Dawood RCC Pipe",
+    title: "Dawood RCC Pipe | ASTM C-76 RCC Pipes, Karachi Since 1967",
+    description,
+    images: [{ url: "/images/factory/hero-yard.jpg", width: 2000, height: 889, alt: "RCC pipes in the Dawood RCC Pipe stock yard, Karachi" }]
+  }
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#FAF7F1"
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Dawood RCC Pipe",
+  url: "https://dawoodrccpipe.com",
+  logo: "https://dawoodrccpipe.com/images/logo.png",
+  foundingDate: "1967",
+  email: "info@dawoodrccpipe.com",
+  telephone: "+92-300-2607710",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "C-44, 1st Floor, Block 9, Gulshan-e-Iqbal",
+    addressLocality: "Karachi",
+    postalCode: "75300",
+    addressCountry: "PK"
+  }
 };
 
 export default function RootLayout({
@@ -42,21 +102,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${cormorant.variable} ${dmSans.variable}`}>
       <head>
         <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy} />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
-      </head>
-      <body>
-        <Script
-          src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
-          strategy="beforeInteractive"
-          integrity={threeJsIntegrity}
-          crossOrigin="anonymous"
-          referrerPolicy="no-referrer"
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        {children}
-      </body>
+      </head>
+      <body>{children}</body>
     </html>
   );
 }
