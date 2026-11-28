@@ -1,0 +1,91 @@
+{
+  "_comment": "Single source of truth for pipe data. Used by the website (app/data/pipes.ts) and bundled into the Cloudflare Worker (assistant-worker). Edit here only.",
+  "company": {
+    "name": "Dawood RCC Pipe",
+    "founded": 1967,
+    "city": "Karachi",
+    "country": "Pakistan",
+    "phoneDisplay": "+92 300-2607710",
+    "phoneShort": "0300-2607710",
+    "phoneTel": "+923002607710",
+    "whatsapp": "923002607710",
+    "email": "info@dawoodrccpipe.com",
+    "address": "C-44, 1st Floor, Block 9, Gulshan-e-Iqbal, Karachi-75300",
+    "hours": "Mon–Sat 9:00 AM – 5:00 PM PKT",
+    "contactPerson": "Muhammad Ibrahim",
+    "contactRole": "Proprietor",
+    "standard": "ASTM C-76",
+    "alsoTo": "AASHTO M-170",
+    "pipeLengthFt": 8
+  },
+  "classes": [
+    {
+      "id": "II",
+      "name": "Class II",
+      "wall": "B",
+      "dLoad": "1000 / 1500",
+      "method": "Rocla Roller Suspension",
+      "methodShort": "Rocla Roller",
+      "description": "Storm drains, sewerage and culverts under light to medium loads."
+    },
+    {
+      "id": "III",
+      "name": "Class III",
+      "wall": "B",
+      "dLoad": "1350 / 2000",
+      "method": "Rocla Roller Suspension",
+      "methodShort": "Rocla Roller",
+      "description": "Road culverts and drainage under medium to heavy traffic loads."
+    },
+    {
+      "id": "IV",
+      "name": "Class IV",
+      "wall": "C",
+      "dLoad": "2000 / 3000",
+      "method": "Centrifugal Spun",
+      "methodShort": "Centrifugal Spun",
+      "description": "Deep burial, highways and heavy-load critical infrastructure."
+    }
+  ],
+  "sizes": [
+    { "in": 12, "mm": 300, "wallA": "1¾\" (44 mm)", "wallB": "2\" (50 mm)", "wallC": "2¾\" (70 mm)", "joint": "Socket & Spigot", "pipesPerTruck": 25 },
+    { "in": 15, "mm": 375, "wallA": "1⅞\" (48 mm)", "wallB": "2¼\" (57 mm)", "wallC": "3\" (75 mm)", "joint": "Socket & Spigot", "pipesPerTruck": 18 },
+    { "in": 18, "mm": 450, "wallA": "2\" (51 mm)", "wallB": "2½\" (63 mm)", "wallC": "3¼\" (82 mm)", "joint": "Socket & Spigot", "pipesPerTruck": null },
+    { "in": 21, "mm": 525, "wallA": "2¼\" (57 mm)", "wallB": "2¾\" (70 mm)", "wallC": "3½\" (88 mm)", "joint": "Socket & Spigot", "pipesPerTruck": null },
+    { "in": 24, "mm": 600, "wallA": "2½\" (63 mm)", "wallB": "3\" (75 mm)", "wallC": "3¾\" (95 mm)", "joint": "Socket & Spigot", "pipesPerTruck": 9 },
+    { "in": 30, "mm": 750, "wallA": "2¾\" (70 mm)", "wallB": "3½\" (88 mm)", "wallC": "4¼\" (108 mm)", "joint": "Tongue & Groove", "pipesPerTruck": 4 },
+    { "in": 36, "mm": 900, "wallA": "3\" (76 mm)", "wallB": "4\" (100 mm)", "wallC": "4¾\" (120 mm)", "joint": "Tongue & Groove", "pipesPerTruck": null },
+    { "in": 42, "mm": 1050, "wallA": "3½\" (89 mm)", "wallB": "4½\" (114 mm)", "wallC": "5¼\" (133 mm)", "joint": "Tongue & Groove", "pipesPerTruck": null },
+    { "in": 48, "mm": 1200, "wallA": "4\" (102 mm)", "wallB": "5\" (127 mm)", "wallC": "5¾\" (146 mm)", "joint": "Tongue & Groove", "pipesPerTruck": null }
+  ],
+  "selectorApplications": [
+    { "id": "storm", "label": "Storm Drain", "rule": [{ "maxIn": 24, "class": "II" }, { "maxIn": 48, "class": "III" }] },
+    { "id": "sewerage", "label": "Sewerage", "rule": [{ "maxIn": 24, "class": "II" }, { "maxIn": 48, "class": "III" }] },
+    { "id": "culvert", "label": "Road Culvert", "rule": [{ "maxIn": 36, "class": "III" }, { "maxIn": 48, "class": "IV" }] },
+    { "id": "irrigation", "label": "Irrigation", "rule": [{ "maxIn": 48, "class": "II" }] },
+    { "id": "cable", "label": "Cable Duct", "rule": [{ "maxIn": 48, "class": "II" }] }
+  ],
+  "applications": [
+    { "icon": "droplets", "title": "Storm Water Drainage", "text": "Rain water and storm drain networks for roads, housing schemes and cities.", "classes": "Class II / III", "range": "12\"–48\"" },
+    { "icon": "building", "title": "Sewerage Lines", "text": "Gravity sewer mains and trunk lines for municipal and private schemes.", "classes": "Class II / III", "range": "12\"–36\"" },
+    { "icon": "road", "title": "Road & Highway Culverts", "text": "Cross-drainage under roads and highways carrying heavy traffic loads.", "classes": "Class III / IV", "range": "24\"–48\"" },
+    { "icon": "wheat", "title": "Irrigation & Water Channels", "text": "Water courses, canal crossings and farm drainage.", "classes": "Class II", "range": "12\"–36\"" },
+    { "icon": "zap", "title": "Electrical & Cable Ducts", "text": "Protective ducting for power, telecom and fibre cables.", "classes": "Class II", "range": "12\"–24\"" },
+    { "icon": "factory", "title": "Industrial & Housing Projects", "text": "Site drainage for factories, farmhouses and residential societies.", "classes": "Class II / III", "range": "12\"–48\"" }
+  ],
+  "faq": {
+    "testing": "Every class is load tested with the three-edge bearing (D-load) test: Class II 1000/1500, Class III 1350/2000, Class IV 2000/3000. Test reports are issued for your project, and third-party lab testing can be arranged on request.",
+    "steel": "Circular steel cages are made to the ASTM C-76 steel area, with rings at 4\" maximum spacing. Steel details for each size are shared on request.",
+    "concrete": "We use OPC cement concrete. Cylinder/cube compressive strength tests are done, and absorption is tested to ASTM C-497.",
+    "certificates": "Load and strength test reports are issued for your project. Third-party lab testing can be arranged on request.",
+    "delivery": "Pipes are sold ex-factory from Karachi. Transport is arranged by the purchaser. We can share truck loading details for your size.",
+    "payment": "Payment terms and GST details are shared in the formal quotation.",
+    "phased": "Yes. For big projects production is scheduled to your site timeline and pipes are delivered in phases.",
+    "visit": "Clients and consultants are welcome to visit and inspect production before dispatch. Contact us on WhatsApp to arrange a visit.",
+    "rates": "Rates are shared on WhatsApp or in a formal quotation. Send your size, class and quantity and our team will reply quickly."
+  },
+  "assistantRules": {
+    "consultantNote": "Final class as per your consultant's design.",
+    "noTruckData": "Our team will confirm the loading for this size."
+  }
+}
