@@ -24,9 +24,12 @@ const clients = [
 
 function ClientItems({ hidden = false }: { hidden?: boolean }) {
   return (
-    <div className="client-marquee-set" aria-hidden={hidden || undefined}>
+    <div className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {clients.map((client) => (
-        <span className="client-marquee-name" key={client}>
+        <span
+          className="client-marquee-name flex min-h-[58px] shrink-0 items-center whitespace-nowrap text-[0.72rem] font-bold uppercase tracking-[0.03em] text-ink/85 sm:min-h-[66px] sm:text-[0.8rem] lg:min-h-[82px] lg:text-[1.02rem]"
+          key={client}
+        >
           {client}
         </span>
       ))}
@@ -36,12 +39,18 @@ function ClientItems({ hidden = false }: { hidden?: boolean }) {
 
 export default function ClientMarquee() {
   return (
-    <section id="clients" className="client-marquee-section" aria-label="Clients">
-      <div className="client-marquee-head wrap">
-        <span className="eyebrow">Trusted By</span>
-        <h2>Our Clients</h2>
+    <section
+      id="clients"
+      aria-labelledby="clients-title"
+      className="overflow-hidden border-y border-line bg-cream py-10 sm:py-12 lg:py-14"
+    >
+      <div className="wrap mb-6 text-center lg:mb-7">
+        <p className="eyebrow">Trusted By</p>
+        <h2 id="clients-title" className="mt-2 font-serif text-[1.9rem] font-bold leading-none text-ink sm:text-[2.4rem] lg:text-[3rem]">
+          Our Clients
+        </h2>
       </div>
-      <div className="client-marquee-rail">
+      <div className="client-marquee-rail relative overflow-hidden border-y border-gold/25 before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:z-10 before:w-9 before:bg-gradient-to-r before:from-cream before:to-transparent before:content-[''] after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:z-10 after:w-9 after:bg-gradient-to-l after:from-cream after:to-transparent after:content-[''] sm:before:w-14 sm:after:w-14 lg:before:w-28 lg:after:w-28">
         <div className="client-marquee-track">
           <ClientItems />
           <ClientItems hidden />
