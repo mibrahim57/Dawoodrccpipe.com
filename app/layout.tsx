@@ -89,11 +89,11 @@ const organizationJsonLd = {
   telephone: "+92-300-2607710",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "C-44, 1st Floor, Block 9, Gulshan-e-Iqbal",
+    streetAddress: "Kathore, Super Highway",
     addressLocality: "Karachi",
-    postalCode: "75300",
     addressCountry: "PK"
-  }
+  },
+  hasMap: "https://www.google.com/maps/search/?api=1&query=Kathore+Super+Highway+Karachi"
 };
 
 export default function RootLayout({

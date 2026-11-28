@@ -10,7 +10,9 @@
     "phoneTel": "+923002607710",
     "whatsapp": "923002607710",
     "email": "info@dawoodrccpipe.com",
-    "address": "C-44, 1st Floor, Block 9, Gulshan-e-Iqbal, Karachi-75300",
+    "address": "Kathore, Super Highway, Karachi, Pakistan",
+    "addressLabel": "Factory & Office",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Kathore+Super+Highway+Karachi",
     "hours": "Mon–Sat 9:00 AM – 5:00 PM PKT",
     "contactPerson": "Muhammad Ibrahim",
     "contactRole": "Proprietor",
@@ -81,7 +83,8 @@
     "delivery": "Pipes are sold ex-factory from Karachi. Transport is arranged by the purchaser. We can share truck loading details for your size.",
     "payment": "Payment terms and GST details are shared in the formal quotation.",
     "phased": "Yes. For big projects production is scheduled to your site timeline and pipes are delivered in phases.",
-    "visit": "Clients and consultants are welcome to visit and inspect production before dispatch. Contact us on WhatsApp to arrange a visit.",
+    "visit": "Clients and consultants are welcome to visit and inspect production before dispatch at our factory in Kathore, Super Highway, Karachi. Contact us on WhatsApp to arrange a visit.",
+    "location": "Our factory & office is at Kathore, Super Highway, Karachi, Pakistan. Open Mon–Sat 9:00 AM – 5:00 PM PKT. Please message us on WhatsApp before visiting.",
     "rates": "Rates are shared on WhatsApp or in a formal quotation. Send your size, class and quantity and our team will reply quickly."
   },
   "assistantRules": {

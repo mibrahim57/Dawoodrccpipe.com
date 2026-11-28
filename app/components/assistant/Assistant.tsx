@@ -24,6 +24,7 @@ interface ChatMessage extends BotMessage {
 const ASSISTANT_URL = process.env.NEXT_PUBLIC_ASSISTANT_URL ?? "";
 const BUBBLE_KEY = "dawood-assistant-bubble-dismissed";
 const AI_TIMEOUT_MS = 8000;
+const FLOAT_WA_MESSAGE = "Assalam o Alaikum, I'd like a quotation for RCC pipes. Size: __  Class: __  Quantity: __";
 
 const WELCOME: BotMessage = {
   text: "Assalam o Alaikum! 👋 I'm the Dawood Pipe Assistant. How can I help with your project today?",
@@ -122,8 +123,13 @@ export default function Assistant() {
   // Speech bubble after 4 s unless dismissed before.
   useEffect(() => {
     if (readDismissed()) return;
-    const t = setTimeout(() => setBubble(true), 4000);
-    return () => clearTimeout(t);
+    const show = setTimeout(() => setBubble(true), 4000);
+    // Auto-hide after 12 s so it doesn't sit over page content (not saved as a dismissal).
+    const hide = setTimeout(() => setBubble(false), 16000);
+    return () => {
+      clearTimeout(show);
+      clearTimeout(hide);
+    };
   }, []);
 
   const dismissBubble = useCallback(() => {
@@ -248,33 +254,59 @@ export default function Assistant() {
   return (
     <>
       {/* Launcher */}
+      {/* Floating stack (hidden while the chat panel is open): WhatsApp on top, robot below. */}
       {!open && (
-        <div className="fixed bottom-3 right-3 z-[60] flex flex-col items-end sm:bottom-5 sm:right-5">
-          {bubble && (
-            <div className="relative mb-1 mr-2 max-w-[220px] animate-fade-up rounded-2xl bg-white py-3 pl-4 pr-9 text-[14px] font-semibold leading-snug text-ink shadow-[0_10px_30px_rgba(0,0,0,.14)]">
-              <button type="button" onClick={openChat} className="text-left">
-                👋 Need help choosing a pipe? Ask me!
-              </button>
-              <button
-                type="button"
-                onClick={dismissBubble}
-                aria-label="Dismiss message"
-                className="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full text-[#888] hover:bg-sand hover:text-ink"
-              >
-                <Icon name="x" size={15} />
-              </button>
-            </div>
-          )}
-          <button
-            ref={launcherRef}
-            type="button"
-            onClick={openChat}
-            aria-label="Open Dawood Pipe Assistant chat"
-            aria-haspopup="dialog"
-            className="group rounded-full focus-visible:outline-offset-4"
+        <div className="fixed bottom-3 right-3 z-[60] flex flex-col items-center gap-3 sm:bottom-5 sm:right-5">
+          <a
+            href={whatsappUrl(FLOAT_WA_MESSAGE)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with Dawood RCC Pipe on WhatsApp"
+            className="group relative flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_22px_rgba(37,211,102,.38)] transition-transform hover:scale-105 sm:h-14 sm:w-14"
           >
-            <RobotMascot className="h-[88px] w-[68px] animate-float drop-shadow-[0_8px_14px_rgba(60,40,10,.18)] transition-transform group-hover:scale-105 sm:h-[116px] sm:w-[88px]" />
-          </button>
+            <WhatsAppIcon size={28} />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap rounded-md bg-ink px-3 py-1.5 text-[13px] font-semibold text-white opacity-0 shadow transition-opacity [@media(hover:hover)]:group-hover:opacity-100 group-focus-visible:opacity-100"
+            >
+              Chat on WhatsApp
+            </span>
+          </a>
+
+          <div className="relative">
+            {bubble && (
+              // Positioned to the left of the robot, vertically centred on it.
+              <div className="absolute right-full top-1/2 mr-2 -translate-y-1/2">
+                <div className="relative w-[200px] animate-fade-up rounded-2xl bg-white py-3 pl-4 pr-9 text-[14px] font-semibold leading-snug text-ink shadow-[0_10px_30px_rgba(0,0,0,.14)] sm:w-[220px]">
+                  <button type="button" onClick={openChat} className="text-left">
+                    👋 Need help choosing a pipe? Ask me!
+                  </button>
+                  <button
+                    type="button"
+                    onClick={dismissBubble}
+                    aria-label="Dismiss message"
+                    className="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full text-[#888] hover:bg-sand hover:text-ink"
+                  >
+                    <Icon name="x" size={15} />
+                  </button>
+                  <span
+                    aria-hidden="true"
+                    className="absolute -right-1.5 top-1/2 h-3 w-3 -translate-y-1/2 rotate-45 bg-white"
+                  />
+                </div>
+              </div>
+            )}
+            <button
+              ref={launcherRef}
+              type="button"
+              onClick={openChat}
+              aria-label="Open Dawood Pipe Assistant chat"
+              aria-haspopup="dialog"
+              className="group block rounded-full focus-visible:outline-offset-4"
+            >
+              <RobotMascot className="h-[88px] w-[68px] animate-float drop-shadow-[0_8px_14px_rgba(60,40,10,.18)] transition-transform group-hover:scale-105 sm:h-[116px] sm:w-[88px]" />
+            </button>
+          </div>
         </div>
       )}
 

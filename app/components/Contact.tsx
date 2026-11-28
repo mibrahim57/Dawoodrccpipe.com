@@ -5,8 +5,18 @@ import QuoteForm from "./QuoteForm";
 const details = [
   {
     icon: "mapPin",
-    title: "Office",
-    body: <>{COMPANY.address}</>
+    title: COMPANY.addressLabel,
+    body: (
+      <a
+        href={COMPANY.mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-semibold text-ink underline decoration-gold/50 underline-offset-2 hover:text-gold-hover"
+      >
+        {COMPANY.address}
+        <span className="sr-only"> (opens Google Maps)</span>
+      </a>
+    )
   },
   {
     icon: "phone",

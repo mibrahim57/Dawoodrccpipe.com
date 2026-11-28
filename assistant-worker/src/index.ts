@@ -90,7 +90,7 @@ COMPANY FACTS
 - Products: ${c.standard} reinforced cement concrete (RCC) pipes, Class II, III and IV, 12" to 48" (300–1200 mm), ${c.pipeLengthFt} ft length. Also to ${c.alsoTo}.
 - Class II/III are made by Rocla roller suspension (Wall B); Class IV by centrifugal spinning (Wall C). Wall A and other combinations on request.
 - Joints: up to 24" Socket & Spigot; 30" and above Tongue & Groove.
-- Phone/WhatsApp: ${c.phoneDisplay}. Email: ${c.email}. Office: ${c.address}. Hours: ${c.hours}. Contact: ${c.contactPerson}, ${c.contactRole}.
+- Phone/WhatsApp: ${c.phoneDisplay}. Email: ${c.email}. ${c.addressLabel}: ${c.address} (map: ${c.mapsUrl}). Hours: ${c.hours}. Contact: ${c.contactPerson}, ${c.contactRole}.
 - Sales are ex-factory; transport is arranged by the purchaser.
 
 PIPE CLASSES

@@ -481,6 +481,8 @@ function freeText(state: GuidedState, t: string): [GuidedState, BotMessage[]] {
   if (has(t, ["deliver", "transport", "shipping", "bhej", "pohncha", "site par"])) return faq("delivery", state);
   if (has(t, ["payment", "gst", "tax", "advance", "credit", "invoice"])) return faq("payment", state);
   if (has(t, ["phase", "schedule", "timeline", "bulk", "big project"])) return faq("phased", state);
+  if (has(t, ["address", "location", "located", "kahan", "kahaan", "where are you", "where is", "map", "direction", "pata", "kathore", "super highway"]))
+    return faq("location", state);
   if (has(t, ["visit", "inspect", "factory", "dekhna", "aana"])) return faq("visit", state);
 
   if (d.appId) return startFind({ ...state, data: d });

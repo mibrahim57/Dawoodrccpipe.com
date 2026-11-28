@@ -3,7 +3,7 @@ import { LINKEDIN_URL } from "../data/site";
 import { CurrentYear } from "./DynamicYear";
 import { LinkedInIcon } from "./Icons";
 
-const columns = [
+const columns: { title: string; links: { href: string; label: string; external?: boolean }[] }[] = [
   {
     title: "Products",
     links: [
@@ -27,14 +27,15 @@ const columns = [
     links: [
       { href: "#quote", label: "Get a Quote" },
       { href: `mailto:${COMPANY.email}`, label: "Email Us" },
-      { href: `tel:${COMPANY.phoneTel}`, label: "Call Us" }
+      { href: `tel:${COMPANY.phoneTel}`, label: "Call Us" },
+      { href: COMPANY.mapsUrl, label: COMPANY.address, external: true }
     ]
   }
 ];
 
 export default function Footer() {
   return (
-    <footer className="bg-parchment pb-24 pt-14 text-[#555] sm:pb-10 lg:pt-16">
+    <footer className="bg-parchment pb-44 pt-14 text-[#555] sm:pb-12 lg:pb-10 lg:pt-16">
       <div className="wrap">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
           <div>
@@ -62,7 +63,11 @@ export default function Footer() {
               <ul className="grid gap-2.5 text-[15px]">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <a href={l.href} className="hover:text-gold-hover">
+                    <a
+                      href={l.href}
+                      className="hover:text-gold-hover"
+                      {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    >
                       {l.label}
                     </a>
                   </li>
@@ -72,7 +77,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col gap-5 border-t border-[#D8CFBD] pt-6 text-[13px] lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-10 flex flex-col gap-5 border-t border-[#D8CFBD] pt-6 text-[13px] lg:flex-row lg:items-center lg:justify-between lg:pr-64">
           <p>
             © <CurrentYear /> Dawood RCC Pipe, Karachi, Pakistan. Established 1967.
           </p>
