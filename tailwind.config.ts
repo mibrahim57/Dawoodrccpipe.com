@@ -45,12 +45,17 @@ const config: Config = {
         "fade-in": {
           from: { opacity: "0" },
           to: { opacity: "1" }
+        },
+        "wa-pulse": {
+          "0%": { boxShadow: "0 0 0 0 rgba(37,211,102,.55)" },
+          "100%": { boxShadow: "0 0 0 16px rgba(37,211,102,0)" }
         }
       },
       animation: {
         float: "float 3.6s ease-in-out infinite",
         "fade-in": "fade-in .3s ease-out both",
-        "fade-in-fast": "fade-in .15s ease-out both"
+        "fade-in-fast": "fade-in .15s ease-out both",
+        "wa-pulse": "wa-pulse 1.4s ease-out 1 both"
       }
     }
   },

@@ -35,7 +35,7 @@ const columns: { title: string; links: { href: string; label: string; external?:
 
 export default function Footer() {
   return (
-    <footer className="bg-parchment pb-44 pt-14 text-[#555] sm:pb-12 lg:pb-10 lg:pt-16">
+    <footer className="bg-parchment pb-44 pt-14 text-[#555] lg:pb-40 lg:pt-16">
       <div className="wrap">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
           <div>
@@ -77,7 +77,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col gap-5 border-t border-[#D8CFBD] pt-6 text-[13px] lg:flex-row lg:items-center lg:justify-between lg:pr-64">
+        <div className="mt-10 flex flex-col gap-5 border-t border-[#D8CFBD] pt-6 text-[13px] lg:flex-row lg:items-center lg:justify-between">
           <p>
             © <CurrentYear /> Dawood RCC Pipe, Karachi, Pakistan. Established 1967.
           </p>

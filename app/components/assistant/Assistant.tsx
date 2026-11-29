@@ -137,6 +137,8 @@ export default function Assistant() {
   const bubbleRef = useRef<HTMLDivElement>(null);
   // Starts blocked so the bubble never flashes before the overlap check has run.
   const [bubbleBlocked, setBubbleBlocked] = useState(true);
+  // WhatsApp attention pulse counter (each increment replays the ring once).
+  const [pulse, setPulse] = useState(0);
   const historyRef = useRef<{ role: "user" | "assistant"; content: string }[]>([
     { role: "assistant", content: WELCOME.text ?? "" }
   ]);
@@ -156,14 +158,20 @@ export default function Assistant() {
     };
   }, []);
 
-  // While the bubble is up, hide it (visibility only) if it overlaps any main button.
+  // WhatsApp pulse: once every 8 s during the first 30 s only.
+  useEffect(() => {
+    const timers = [2000, 10000, 18000, 26000].map((ms) => setTimeout(() => setPulse((n) => n + 1), ms));
+    return () => timers.forEach(clearTimeout);
+  }, []);
+
+  // While the bubble is up, hide it (visibility only) if it overlaps any main button or the WhatsApp pill.
   useEffect(() => {
     if (!bubble) return;
     const check = () => {
       const el = bubbleRef.current;
       if (!el) return;
       const r = el.getBoundingClientRect();
-      const blocked = Array.from(document.querySelectorAll<HTMLElement>(".btn")).some((b) => {
+      const blocked = Array.from(document.querySelectorAll<HTMLElement>(".btn, [data-float=\"whatsapp\"]")).some((b) => {
         const s = b.getBoundingClientRect();
         return s.width > 0 && r.left < s.right && s.left < r.right && r.top < s.bottom && s.top < r.bottom;
       });
@@ -300,38 +308,39 @@ export default function Assistant() {
 
   return (
     <>
-      {/* Launcher */}
-      {/* Floating stack (hidden while the chat panel is open): WhatsApp on top, robot below. */}
+      {/* Floating buttons (both hidden while the chat panel is open). */}
       {!open && (
-        <div className="fixed bottom-3 right-3 z-[60] flex flex-col items-center gap-3 sm:bottom-5 sm:right-5">
+        <>
+          {/* 1. WhatsApp: primary, bottom-right */}
           <a
             href={whatsappUrl(FLOAT_WA_MESSAGE)}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with Dawood RCC Pipe on WhatsApp"
-            className="group relative flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_22px_rgba(37,211,102,.38)] transition-transform hover:scale-105 sm:h-14 sm:w-14"
+            data-float="whatsapp"
+            className="fixed bottom-5 right-5 z-[60] inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-[15px] font-bold text-white shadow-[0_10px_26px_rgba(37,211,102,.4)] transition-transform hover:scale-[1.03] max-[379px]:gap-1.5 max-[379px]:px-4 max-[379px]:py-2.5"
           >
-            <WhatsAppIcon size={28} />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap rounded-md bg-ink px-3 py-1.5 text-[13px] font-semibold text-white opacity-0 shadow transition-opacity [@media(hover:hover)]:group-hover:opacity-100 group-focus-visible:opacity-100"
-            >
-              Chat on WhatsApp
-            </span>
+            {/* Attention pulse: re-keyed every 8 s during the first 30 s */}
+            {pulse > 0 && (
+              <span key={pulse} aria-hidden="true" className="pointer-events-none absolute inset-0 animate-wa-pulse rounded-full" />
+            )}
+            <WhatsAppIcon size={22} />
+            WhatsApp
           </a>
 
-          <div className="relative">
+          {/* 2. Robot assistant: secondary, bottom-left */}
+          <div data-float="robot" className="fixed bottom-5 left-5 z-[60]">
             {bubble && (
-              // Left of the robot, bottom-aligned so it stays low. Kept invisible
-              // whenever it would sit on top of a main button (.btn).
+              // To the RIGHT of the robot, raised above the WhatsApp pill's height. Kept invisible
+              // whenever it would sit on a main button or the WhatsApp pill.
               <div
                 ref={bubbleRef}
                 aria-hidden={bubbleBlocked || undefined}
-                className={`absolute bottom-0 right-full mr-2 ${bubbleBlocked ? "invisible" : ""}`}
+                className={`absolute -top-3 left-full ml-2 ${bubbleBlocked ? "invisible" : ""}`}
               >
-                <div className="relative w-max max-w-[200px] animate-fade-in rounded-2xl bg-white py-2.5 pl-3.5 pr-8 text-[13px] font-semibold leading-snug text-ink shadow-[0_10px_30px_rgba(0,0,0,.14)] sm:w-[220px] sm:max-w-none sm:py-3 sm:pl-4 sm:pr-9 sm:text-[14px]">
+                <div className="relative w-max max-w-[190px] animate-fade-in rounded-2xl bg-white py-2.5 pl-3.5 pr-8 text-[13px] font-semibold leading-snug text-ink shadow-[0_10px_30px_rgba(0,0,0,.14)] sm:w-[220px] sm:max-w-none sm:py-3 sm:pl-4 sm:pr-9 sm:text-[14px]">
                   <button type="button" onClick={openChat} className="text-left">
-                    👋 Need help choosing a pipe? Ask me!
+                    👋 Which pipe do you need? Ask me!
                   </button>
                   <button
                     type="button"
@@ -341,10 +350,7 @@ export default function Assistant() {
                   >
                     <Icon name="x" size={15} />
                   </button>
-                  <span
-                    aria-hidden="true"
-                    className="absolute -right-1.5 top-1/2 h-3 w-3 -translate-y-1/2 rotate-45 bg-white"
-                  />
+                  <span aria-hidden="true" className="absolute -left-1.5 top-6 h-3 w-3 rotate-45 bg-white" />
                 </div>
               </div>
             )}
@@ -352,14 +358,17 @@ export default function Assistant() {
               ref={launcherRef}
               type="button"
               onClick={openChat}
-              aria-label="Open Dawood Pipe Assistant chat"
+              aria-label="Open Pipe Help assistant chat"
               aria-haspopup="dialog"
-              className="group block rounded-full focus-visible:outline-offset-4"
+              className="group flex flex-col items-center gap-1 rounded-2xl focus-visible:outline-offset-4"
             >
-              <RobotMascot className="h-[88px] w-[68px] animate-float drop-shadow-[0_8px_14px_rgba(60,40,10,.18)] transition-transform group-hover:scale-105 sm:h-[116px] sm:w-[88px]" />
+              <RobotMascot className="h-[79px] w-[60px] animate-float drop-shadow-[0_8px_14px_rgba(60,40,10,.18)] transition-transform group-hover:scale-105 sm:h-[95px] sm:w-[72px]" />
+              <span className="whitespace-nowrap rounded-full border border-line bg-white px-2.5 py-1 text-[12px] font-bold leading-none text-[#9A6A0F] shadow-[0_4px_12px_rgba(60,40,10,.08)]">
+                Pipe Help
+              </span>
             </button>
           </div>
-        </div>
+        </>
       )}
 
       {/* Chat panel */}
@@ -369,7 +378,7 @@ export default function Assistant() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="assistant-title"
-          className="fixed inset-0 z-[70] flex flex-col overflow-hidden bg-white sm:inset-auto sm:bottom-5 sm:right-5 sm:h-[min(640px,calc(100vh-40px))] sm:w-[420px] sm:rounded-[20px] sm:shadow-panel"
+          className="fixed inset-0 z-[70] flex flex-col overflow-hidden bg-white sm:inset-auto sm:bottom-5 sm:left-5 sm:h-[min(640px,calc(100vh-40px))] sm:w-[420px] sm:rounded-[20px] sm:shadow-panel"
         >
           <div className="flex items-center gap-3 bg-[linear-gradient(135deg,#C8901E,#A8730F)] px-4 py-3.5 text-white">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white">
