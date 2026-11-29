@@ -1,4 +1,5 @@
 import Clients from "./components/Clients";
+import FactoryMap from "./components/FactoryMap";
 import Hero from "./components/Hero";
 import { FactoryPreview, ProductsPreview, QualityPreview } from "./components/HomePreviews";
 import PipeSelectorSection from "./components/PipeSelectorSection";
@@ -20,6 +21,7 @@ export default function Home() {
       <WhyChoose />
       {/* Unchanged client grid; its built-in CTA strip is the page's final call to action. */}
       <Clients />
+      <FactoryMap heading="Find Us at Kathore, Super Highway" compact id="home-map" />
     </>
   );
 }

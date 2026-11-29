@@ -1,4 +1,5 @@
 import Contact from "../components/Contact";
+import FactoryMap from "../components/FactoryMap";
 import PageHeader from "../components/PageHeader";
 import { pageMetadata } from "../lib/seo";
 
@@ -22,6 +23,7 @@ export default function ContactPage() {
         lead="Send your pipe class, diameter and quantity for a quotation, or call and WhatsApp us directly."
       />
       <Contact />
+      <FactoryMap heading="Visit Our Factory" />
     </>
   );
 }

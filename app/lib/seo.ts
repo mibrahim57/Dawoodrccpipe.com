@@ -66,7 +66,7 @@ export const organizationJsonLd = {
   address: {
     "@type": "PostalAddress",
     streetAddress: "Kathore, Super Highway",
-    addressLocality: "Karachi",
+    addressLocality: "Kathore, Gadap Town, Karachi",
     addressRegion: "Sindh",
     addressCountry: "PK"
   },

@@ -45,7 +45,8 @@ const contentSecurityPolicy = [
   "form-action https://formspree.io",
   "object-src 'none'",
   "base-uri 'none'",
-  "frame-src 'none'",
+  // Google Maps embed (factory location map) only.
+  "frame-src https://maps.google.com https://www.google.com",
   "media-src 'none'",
   "worker-src 'none'",
   "manifest-src 'self'",

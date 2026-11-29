@@ -139,6 +139,35 @@ export default function Assistant() {
   const [bubbleBlocked, setBubbleBlocked] = useState(true);
   // WhatsApp attention pulse counter (each increment replays the ring once).
   const [pulse, setPulse] = useState(0);
+  // Floating row steps aside while it would cover content marked [data-keep-clear] (e.g. the map card buttons).
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [rowHidden, setRowHidden] = useState(false);
+
+  useEffect(() => {
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const row = rowRef.current;
+      if (!row) return;
+      const r = row.getBoundingClientRect();
+      const hit = Array.from(document.querySelectorAll<HTMLElement>("[data-keep-clear]")).some((el) => {
+        const s = el.getBoundingClientRect();
+        return s.width > 0 && r.left < s.right && s.left < r.right && r.top < s.bottom && s.top < r.bottom;
+      });
+      setRowHidden(hit);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [open]);
   const historyRef = useRef<{ role: "user" | "assistant"; content: string }[]>([
     { role: "assistant", content: WELCOME.text ?? "" }
   ]);
@@ -311,7 +340,14 @@ export default function Assistant() {
       {/* Floating buttons (both hidden while the chat panel is open). */}
       {!open && (
         // One row, bottom-right, aligned to the bottom: [robot + chip] 12px [WhatsApp pill in the corner].
-        <div className="fixed bottom-5 right-5 z-[60] flex items-end gap-3">
+        // Fades out (opacity only, so its box stays measurable) while it would cover any [data-keep-clear] element.
+        <div
+          ref={rowRef}
+          aria-hidden={rowHidden || undefined}
+          className={`fixed bottom-5 right-5 z-[60] flex items-end gap-3 transition-opacity duration-200 ${
+            rowHidden ? "pointer-events-none opacity-0" : "opacity-100"
+          }`}
+        >
           {/* Robot assistant (secondary) */}
           <div data-float="robot" className="relative">
             {bubble && (
