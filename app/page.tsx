@@ -5,6 +5,7 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import PipeSelectorSection from "./components/PipeSelectorSection";
 import Products from "./components/Products";
 import Quality from "./components/Quality";
 import Ticker from "./components/Ticker";
@@ -24,6 +25,7 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
+        <PipeSelectorSection />
         <Ticker />
         <About />
         <Products />

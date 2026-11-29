@@ -49,7 +49,8 @@ const config: Config = {
       },
       animation: {
         float: "float 3.6s ease-in-out infinite",
-        "fade-in": "fade-in .3s ease-out both"
+        "fade-in": "fade-in .3s ease-out both",
+        "fade-in-fast": "fade-in .15s ease-out both"
       }
     }
   },
