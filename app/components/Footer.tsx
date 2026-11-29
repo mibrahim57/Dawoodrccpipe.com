@@ -35,7 +35,7 @@ const columns: { title: string; links: { href: string; label: string; external?:
 
 export default function Footer() {
   return (
-    <footer className="bg-parchment pb-44 pt-14 text-[#555] lg:pb-40 lg:pt-16">
+    <footer className="bg-parchment pb-32 pt-14 text-[#555] lg:pb-40 lg:pt-16">
       <div className="wrap">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
           <div>
