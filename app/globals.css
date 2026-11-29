@@ -101,42 +101,7 @@
   }
 }
 
-/* Client marquee (kept as before, restyled for the light theme) */
-.client-marquee-track {
-  animation: clientMarqueeMove 72s linear infinite;
-  display: flex;
-  width: max-content;
-  will-change: transform;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .client-marquee-rail:hover .client-marquee-track {
-    animation-play-state: paused;
-  }
-}
-
-.client-marquee-name::after {
-  background: rgba(200, 144, 30, 0.55);
-  border-radius: 50%;
-  content: "";
-  height: 5px;
-  margin: 0 2.4rem;
-  width: 5px;
-}
-
-@media (max-width: 768px) {
-  .client-marquee-track {
-    animation-duration: 58s;
-  }
-
-  .client-marquee-name::after {
-    height: 4px;
-    margin: 0 1.35rem;
-    width: 4px;
-  }
-}
-
-@keyframes clientMarqueeMove {
+@keyframes tickerMove {
   from {
     transform: translateX(0);
   }
@@ -147,5 +112,5 @@
 }
 
 .ticker-track {
-  animation: clientMarqueeMove 40s linear infinite;
+  animation: tickerMove 40s linear infinite;
 }

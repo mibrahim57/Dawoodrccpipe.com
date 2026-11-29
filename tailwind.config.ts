@@ -42,19 +42,14 @@ const config: Config = {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-8px)" }
         },
-        marquee: {
-          from: { transform: "translateX(0)" },
-          to: { transform: "translateX(-50%)" }
-        },
-        "fade-up": {
-          from: { opacity: "0", transform: "translateY(8px)" },
-          to: { opacity: "1", transform: "translateY(0)" }
+        "fade-in": {
+          from: { opacity: "0" },
+          to: { opacity: "1" }
         }
       },
       animation: {
         float: "float 3.6s ease-in-out infinite",
-        marquee: "marquee 60s linear infinite",
-        "fade-up": "fade-up .25s ease-out both"
+        "fade-in": "fade-in .3s ease-out both"
       }
     }
   },

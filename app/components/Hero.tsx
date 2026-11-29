@@ -22,13 +22,13 @@ export default function Hero() {
           height={889}
           fetchPriority="high"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className="absolute inset-x-0 top-0 h-[560px] w-full object-cover object-center [mask-image:linear-gradient(180deg,#000_65%,transparent)] md:inset-0 md:h-full md:[mask-image:none]"
         />
       </picture>
-      {/* Mobile: vertical wash. Desktop: left-to-right off-white gradient. */}
+      {/* <768px: photo in the top part under a light vertical wash. 768–1023px: vertical wash. ≥1024px: left-to-right gradient. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(250,247,241,.95)_0%,rgba(250,247,241,.9)_55%,rgba(250,247,241,.82)_100%)] lg:bg-[linear-gradient(90deg,rgba(250,247,241,.97)_0%,rgba(250,247,241,.92)_42%,rgba(250,247,241,.35)_75%,rgba(250,247,241,.15)_100%)]"
+        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(250,247,241,.75)_0%,rgba(250,247,241,.9)_22%,rgba(250,247,241,.97)_100%)] md:bg-[linear-gradient(180deg,rgba(250,247,241,.95)_0%,rgba(250,247,241,.9)_55%,rgba(250,247,241,.82)_100%)] lg:bg-[linear-gradient(90deg,rgba(250,247,241,.97)_0%,rgba(250,247,241,.92)_42%,rgba(250,247,241,.35)_75%,rgba(250,247,241,.15)_100%)]"
       />
 
       <div className="wrap relative grid gap-10 pb-12 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-center lg:gap-12 lg:pb-20 lg:pt-20">

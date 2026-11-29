@@ -47,6 +47,24 @@ function writeDismissed() {
   }
 }
 
+const BUBBLE_SESSION_KEY = "dawood-assistant-bubble-shown";
+
+function readShownThisSession(): boolean {
+  try {
+    return window.sessionStorage.getItem(BUBBLE_SESSION_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function writeShownThisSession() {
+  try {
+    window.sessionStorage.setItem(BUBBLE_SESSION_KEY, "1");
+  } catch {
+    /* storage unavailable: ignore */
+  }
+}
+
 function cardToText(card: Card): string {
   return `${card.title}. ${card.rows.map(([k, v]) => `${k}: ${v}`).join(", ")}`;
 }
@@ -116,21 +134,50 @@ export default function Assistant() {
   const launcherRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const bubbleRef = useRef<HTMLDivElement>(null);
+  // Starts blocked so the bubble never flashes before the overlap check has run.
+  const [bubbleBlocked, setBubbleBlocked] = useState(true);
   const historyRef = useRef<{ role: "user" | "assistant"; content: string }[]>([
     { role: "assistant", content: WELCOME.text ?? "" }
   ]);
 
-  // Speech bubble after 4 s unless dismissed before.
+  // Speech bubble: once per session, 4 s after load, auto-hides after 8 s.
   useEffect(() => {
-    if (readDismissed()) return;
-    const show = setTimeout(() => setBubble(true), 4000);
-    // Auto-hide after 12 s so it doesn't sit over page content (not saved as a dismissal).
-    const hide = setTimeout(() => setBubble(false), 16000);
+    if (readDismissed() || readShownThisSession()) return;
+    let hide: ReturnType<typeof setTimeout> | undefined;
+    const show = setTimeout(() => {
+      setBubble(true);
+      writeShownThisSession();
+      hide = setTimeout(() => setBubble(false), 8000);
+    }, 4000);
     return () => {
       clearTimeout(show);
-      clearTimeout(hide);
+      if (hide) clearTimeout(hide);
     };
   }, []);
+
+  // While the bubble is up, hide it (visibility only) if it overlaps any main button.
+  useEffect(() => {
+    if (!bubble) return;
+    const check = () => {
+      const el = bubbleRef.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const blocked = Array.from(document.querySelectorAll<HTMLElement>(".btn")).some((b) => {
+        const s = b.getBoundingClientRect();
+        return s.width > 0 && r.left < s.right && s.left < r.right && r.top < s.bottom && s.top < r.bottom;
+      });
+      setBubbleBlocked(blocked);
+    };
+    const raf = requestAnimationFrame(check);
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, [bubble]);
 
   const dismissBubble = useCallback(() => {
     setBubble(false);
@@ -275,9 +322,14 @@ export default function Assistant() {
 
           <div className="relative">
             {bubble && (
-              // Positioned to the left of the robot, vertically centred on it.
-              <div className="absolute right-full top-1/2 mr-2 -translate-y-1/2">
-                <div className="relative w-[200px] animate-fade-up rounded-2xl bg-white py-3 pl-4 pr-9 text-[14px] font-semibold leading-snug text-ink shadow-[0_10px_30px_rgba(0,0,0,.14)] sm:w-[220px]">
+              // Left of the robot, bottom-aligned so it stays low. Kept invisible
+              // whenever it would sit on top of a main button (.btn).
+              <div
+                ref={bubbleRef}
+                aria-hidden={bubbleBlocked || undefined}
+                className={`absolute bottom-0 right-full mr-2 ${bubbleBlocked ? "invisible" : ""}`}
+              >
+                <div className="relative w-max max-w-[200px] animate-fade-in rounded-2xl bg-white py-2.5 pl-3.5 pr-8 text-[13px] font-semibold leading-snug text-ink shadow-[0_10px_30px_rgba(0,0,0,.14)] sm:w-[220px] sm:max-w-none sm:py-3 sm:pl-4 sm:pr-9 sm:text-[14px]">
                   <button type="button" onClick={openChat} className="text-left">
                     👋 Need help choosing a pipe? Ask me!
                   </button>

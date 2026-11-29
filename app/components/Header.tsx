@@ -21,7 +21,7 @@ export default function Header() {
       if (e.key === "Escape") setOpen(false);
     };
     const onResize = () => {
-      if (window.innerWidth >= 1024) setOpen(false);
+      if (window.innerWidth >= 1280) setOpen(false);
     };
     document.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
@@ -38,7 +38,7 @@ export default function Header() {
       }`}
     >
       <div className="wrap flex h-[76px] items-center justify-between gap-4 lg:h-24">
-        <a href="#top" className="flex min-w-0 items-center gap-3" aria-label="Dawood RCC Pipe, back to top">
+        <a href="#top" className="flex shrink-0 items-center gap-3" aria-label="Dawood RCC Pipe, back to top">
           <img
             src="/images/logo-icon-160.png"
             alt=""
@@ -46,23 +46,23 @@ export default function Header() {
             height={160}
             className="h-12 w-12 shrink-0 object-contain lg:h-16 lg:w-16"
           />
-          <span className="min-w-0">
-            <span className="block truncate font-serif text-[1.35rem] font-bold leading-none text-ink lg:text-[1.75rem]">
+          <span>
+            <span className="block whitespace-nowrap font-serif text-[1.35rem] font-bold leading-none text-ink lg:text-[1.75rem]">
               Dawood RCC Pipe
             </span>
-            <span className="mt-1 block truncate text-[10px] font-semibold uppercase tracking-[0.2em] text-[#444] lg:text-xs lg:tracking-[0.25em]">
+            <span className="mt-1 block whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.2em] text-[#444] lg:text-xs lg:tracking-[0.25em]">
               Est. 1967 · Karachi, Pakistan
             </span>
           </span>
         </a>
 
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-7 xl:gap-9">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="text-[16px] font-semibold text-ink transition-colors hover:text-gold-hover"
+                  className="whitespace-nowrap text-[16px] font-semibold text-ink transition-colors hover:text-gold-hover"
                 >
                   {item.label}
                 </a>
@@ -71,13 +71,13 @@ export default function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
-          <a href="#quote" className="btn btn-gold hidden sm:inline-flex">
+        <div className="flex shrink-0 items-center gap-2">
+          <a href="#quote" className="btn btn-gold hidden whitespace-nowrap sm:inline-flex">
             Get a Quote
           </a>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-sand lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-sand xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -91,7 +91,7 @@ export default function Header() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="border-t border-line bg-white lg:hidden"
+        className="border-t border-line bg-white xl:hidden"
       >
         <nav aria-label="Mobile" className="wrap py-3">
           <ul className="flex flex-col">

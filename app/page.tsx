@@ -1,4 +1,4 @@
-import ClientMarquee from "./ClientMarquee";
+import Clients from "./components/Clients";
 import About from "./components/About";
 import Assistant from "./components/assistant/Assistant";
 import Contact from "./components/Contact";
@@ -30,7 +30,7 @@ export default function Home() {
         <Quality />
         <WhyChoose />
         <Contact />
-        <ClientMarquee />
+        <Clients />
       </main>
       <Footer />
       <Assistant />
