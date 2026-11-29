@@ -34,6 +34,7 @@ export interface Application {
   text: string;
   classes: string;
   range: string;
+  detail: string;
 }
 
 export const COMPANY = data.company;
@@ -55,6 +56,24 @@ export function yearsSinceFounded(now: Date = new Date()): number {
 
 export function getClass(id: ClassId): PipeClass {
   return CLASSES.find((c) => c.id === id) ?? CLASSES[0];
+}
+
+/** URL slug for a class page, e.g. "III" → "class-iii". */
+export function classSlug(id: ClassId): string {
+  return `class-${id.toLowerCase()}`;
+}
+
+export function getClassBySlug(slug: string): PipeClass | undefined {
+  return CLASSES.find((c) => classSlug(c.id) === slug);
+}
+
+/** Classes named in an application's "Class II / III" label. */
+export function classesInLabel(label: string): ClassId[] {
+  return label
+    .replace(/Class/g, "")
+    .split("/")
+    .map((s) => s.trim())
+    .filter((s): s is ClassId => s === "II" || s === "III" || s === "IV");
 }
 
 export function getSize(inches: number): PipeSize | undefined {

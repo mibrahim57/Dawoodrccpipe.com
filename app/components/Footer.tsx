@@ -7,25 +7,25 @@ const columns: { title: string; links: { href: string; label: string; external?:
   {
     title: "Products",
     links: [
-      { href: "#class-ii", label: "Class II Pipes" },
-      { href: "#class-iii", label: "Class III Pipes" },
-      { href: "#class-iv", label: "Class IV Pipes" },
-      { href: "#size-chart", label: "Size Chart" }
+      { href: "/products/class-ii/", label: "Class II Pipes" },
+      { href: "/products/class-iii/", label: "Class III Pipes" },
+      { href: "/products/class-iv/", label: "Class IV Pipes" },
+      { href: "/products/#size-chart", label: "Size Chart" }
     ]
   },
   {
     title: "Company",
     links: [
-      { href: "#about", label: "About Us" },
-      { href: "#applications", label: "Applications" },
-      { href: "#quality", label: "Quality & Testing" },
-      { href: "#clients", label: "Our Clients" }
+      { href: "/about/", label: "About Us" },
+      { href: "/applications/", label: "Applications" },
+      { href: "/quality/", label: "Quality & Testing" },
+      { href: "/clients/", label: "Our Clients" }
     ]
   },
   {
     title: "Contact",
     links: [
-      { href: "#quote", label: "Get a Quote" },
+      { href: "/contact/", label: "Get a Quote" },
       { href: `mailto:${COMPANY.email}`, label: "Email Us" },
       { href: `tel:${COMPANY.phoneTel}`, label: "Call Us" },
       { href: COMPANY.mapsUrl, label: COMPANY.address, external: true }

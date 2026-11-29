@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { QUOTE_HREF } from "../data/site";
 import { YearsSinceFounded } from "./DynamicYear";
 
 const chips = [
@@ -66,12 +68,12 @@ export default function Hero() {
               ))}
             </ul>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
-              <a href="#products" className="btn btn-gold px-8">
+              <Link href="/products/" className="btn btn-gold px-8">
                 Explore Products <span aria-hidden="true">→</span>
-              </a>
-              <a href="#quote" className="btn btn-outline px-8">
+              </Link>
+              <Link href={QUOTE_HREF} className="btn btn-outline px-8">
                 Request a Quote
-              </a>
+              </Link>
             </div>
             <a
               href="#pipe-selector"

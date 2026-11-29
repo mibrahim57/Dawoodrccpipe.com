@@ -1,5 +1,5 @@
-import { COMPANY } from "../data/pipes";
-import { Icon } from "./Icons";
+import { COMPANY, whatsappUrl } from "../data/pipes";
+import { Icon, WhatsAppIcon } from "./Icons";
 import QuoteForm from "./QuoteForm";
 
 const details = [
@@ -88,6 +88,14 @@ export default function Contact() {
                 </li>
               ))}
             </ul>
+            <a
+              href={whatsappUrl("Assalam o Alaikum, I would like a quotation for RCC pipes.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-whatsapp mt-6 w-full"
+            >
+              <WhatsAppIcon /> Chat on WhatsApp
+            </a>
           </div>
         </div>
       </div>

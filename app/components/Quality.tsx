@@ -24,6 +24,24 @@ const cards = [
   }
 ];
 
+/** Numbered quality cards; `limit` shows only the first N (home page preview). */
+export function QualityCards({ limit }: { limit?: number }) {
+  const shown = limit ? cards.slice(0, limit) : cards;
+  return (
+    <ol className={`grid gap-4 sm:grid-cols-2 ${limit === 3 ? "lg:grid-cols-3" : "lg:grid-cols-5"}`}>
+      {shown.map((c, i) => (
+        <li key={c.title} className="rounded-xl border border-line bg-white p-6 shadow-card">
+          <span className="text-[13px] font-bold tracking-[0.16em] text-gold-text">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <h3 className="mb-2.5 mt-3 font-sans text-lg font-bold text-ink">{c.title}</h3>
+          <p className="text-[14.5px] leading-relaxed text-muted">{c.text}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export default function Quality() {
   return (
     <section id="quality" aria-labelledby="quality-title" className="bg-sand py-16 sm:py-20 lg:py-24">
@@ -48,17 +66,7 @@ export default function Quality() {
           </span>
         </div>
 
-        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {cards.map((c, i) => (
-            <li key={c.title} className="rounded-xl border border-line bg-white p-6 shadow-card">
-              <span className="text-[13px] font-bold tracking-[0.16em] text-gold-text">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mb-2.5 mt-3 font-sans text-lg font-bold text-ink">{c.title}</h3>
-              <p className="text-[14.5px] leading-relaxed text-muted">{c.text}</p>
-            </li>
-          ))}
-        </ol>
+        <QualityCards />
 
         <h3 className="sub-heading">Inside Our Factory</h3>
         <FactoryGallery />

@@ -1,6 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
+import Assistant from "./components/assistant/Assistant";
+import Footer from "./components/Footer";
+import Header from "./components/Header";
+import JsonLd from "./components/JsonLd";
+import { SITE_URL, organizationJsonLd, pageMetadata } from "./lib/seo";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -47,28 +52,21 @@ const contentSecurityPolicy = [
   ...(isDev ? [] : ["upgrade-insecure-requests"])
 ].join("; ");
 
-const description =
-  "Dawood RCC Pipe – ASTM C-76 Class II, III & IV RCC pipes, 12\" to 48\", manufactured in Karachi since 1967. Storm drains, sewerage, culverts and cable ducts across Pakistan.";
-
+// Site-wide defaults. Each page sets its own title, description, canonical, Open Graph and Twitter tags via pageMetadata().
 export const metadata: Metadata = {
-  metadataBase: new URL("https://dawoodrccpipe.com"),
-  title: "Dawood RCC Pipe | ASTM C-76 RCC Pipes, Karachi Since 1967",
-  description,
-  alternates: { canonical: "/" },
+  metadataBase: new URL(SITE_URL),
+  ...pageMetadata({
+    title: "Dawood RCC Pipe | ASTM C-76 RCC Pipes, Karachi Since 1967",
+    description:
+      "Dawood RCC Pipe – ASTM C-76 Class II, III & IV RCC pipes, 12\" to 48\", manufactured in Karachi since 1967. Storm drains, sewerage, culverts and cable ducts across Pakistan.",
+    path: "/"
+  }),
   icons: {
     icon: [
       { url: "/favicon-d.png", type: "image/png", sizes: "32x32" },
       { url: "/favicon-d.svg", type: "image/svg+xml", sizes: "any" }
     ],
     apple: [{ url: "/apple-touch-icon-d.png", sizes: "180x180" }]
-  },
-  openGraph: {
-    type: "website",
-    url: "https://dawoodrccpipe.com/",
-    siteName: "Dawood RCC Pipe",
-    title: "Dawood RCC Pipe | ASTM C-76 RCC Pipes, Karachi Since 1967",
-    description,
-    images: [{ url: "/images/factory/hero-yard.jpg", width: 2000, height: 889, alt: "RCC pipes in the Dawood RCC Pipe stock yard, Karachi" }]
   }
 };
 
@@ -76,24 +74,6 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: "#FAF7F1"
-};
-
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Dawood RCC Pipe",
-  url: "https://dawoodrccpipe.com",
-  logo: "https://dawoodrccpipe.com/images/logo.png",
-  foundingDate: "1967",
-  email: "info@dawoodrccpipe.com",
-  telephone: "+92-300-2607710",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Kathore, Super Highway",
-    addressLocality: "Karachi",
-    addressCountry: "PK"
-  },
-  hasMap: "https://www.google.com/maps/search/?api=1&query=Kathore+Super+Highway+Karachi"
 };
 
 export default function RootLayout({
@@ -106,12 +86,20 @@ export default function RootLayout({
       <head>
         <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy} />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-        />
+        <JsonLd data={organizationJsonLd} />
       </head>
-      <body>{children}</body>
+      <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:shadow"
+        >
+          Skip to content
+        </a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <Assistant />
+      </body>
     </html>
   );
 }

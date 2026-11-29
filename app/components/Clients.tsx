@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { QUOTE_HREF } from "../data/site";
 import { CLIENTS, CLIENT_GROUPS, type Client, type ClientGroup } from "../data/clients";
 import { Icon } from "./Icons";
 
@@ -112,9 +114,9 @@ export default function Clients() {
               Join the organisations that trust Dawood RCC Pipe. Get a quotation within 24 hours.
             </p>
           </div>
-          <a href="#quote" className="btn btn-gold shrink-0 px-7">
+          <Link href={QUOTE_HREF} className="btn btn-gold shrink-0 px-7">
             Request a Quote <span aria-hidden="true">→</span>
-          </a>
+          </Link>
         </div>
       </div>
     </section>
