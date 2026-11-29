@@ -25,8 +25,8 @@ export default function PageHeader({
       <img
         src="/images/factory/hero-yard-sm.jpg"
         alt=""
-        width={1000}
-        height={445}
+        width={1200}
+        height={370}
         className="absolute inset-0 h-full w-full object-cover opacity-[.22]"
       />
       <div

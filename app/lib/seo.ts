@@ -5,8 +5,8 @@ export const SITE_URL = "https://dawoodrccpipe.com";
 export const SITE_NAME = "Dawood RCC Pipe";
 const DEFAULT_IMAGE = {
   url: "/images/factory/hero-yard.jpg",
-  width: 2000,
-  height: 889,
+  width: 3064,
+  height: 946,
   alt: "RCC pipes in the Dawood RCC Pipe stock yard, Karachi"
 };
 
