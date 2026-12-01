@@ -1,0 +1,238 @@
+{
+  "_comment": "Single source of truth for pipe data. Used by the website (app/data/pipes.ts) and bundled into the Cloudflare Worker (assistant-worker). Edit here only.",
+  "company": {
+    "name": "Dawood RCC Pipe",
+    "founded": 1967,
+    "city": "Karachi",
+    "country": "Pakistan",
+    "phoneDisplay": "+92 300-2607710",
+    "phoneShort": "0300-2607710",
+    "phoneTel": "+923002607710",
+    "whatsapp": "923002607710",
+    "email": "info@dawoodrccpipe.com",
+    "address": "Kathore, Super Highway, Karachi, Pakistan",
+    "addressLabel": "Factory & Office",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Kathore+Super+Highway+Karachi",
+    "_mapCenterSource": "OpenStreetMap Nominatim: Kathore NB weighbridge on the M-9 Super Highway, Karachi (q=Kathore, Sindh). Nominatim has no node for Kathore village itself; replace with the factory gate coordinates if known.",
+    "mapCenter": {
+      "lat": 25.0077205,
+      "lon": 67.3566338
+    },
+    "mapEmbedUrl": "https://www.openstreetmap.org/export/embed.html?bbox=67.2766338%2C24.9577205%2C67.4366338%2C25.0577205&layer=mapnik",
+    "mapPinUrl": "https://www.google.com/maps/search/?api=1&query=25.0077205,67.3566338",
+    "dataSheetMessage": "Assalam o Alaikum, please share the technical data sheet for ASTM C-76 RCC pipes. Company: __  Project: __  Sizes/Class: __",
+    "hours": "Mon–Sat 9:00 AM – 5:00 PM PKT",
+    "contactPerson": "Muhammad Ibrahim",
+    "contactRole": "Proprietor",
+    "standard": "ASTM C-76",
+    "alsoTo": "AASHTO M-170",
+    "pipeLengthFt": 8
+  },
+  "classes": [
+    {
+      "id": "II",
+      "name": "Class II",
+      "wall": "B",
+      "dLoad": "1000 / 1500",
+      "method": "Rocla Roller Suspension",
+      "methodShort": "Rocla Roller",
+      "description": "Storm drains, sewerage and culverts under light to medium loads."
+    },
+    {
+      "id": "III",
+      "name": "Class III",
+      "wall": "B",
+      "dLoad": "1350 / 2000",
+      "method": "Rocla Roller Suspension",
+      "methodShort": "Rocla Roller",
+      "description": "Road culverts and drainage under medium to heavy traffic loads."
+    },
+    {
+      "id": "IV",
+      "name": "Class IV",
+      "wall": "C",
+      "dLoad": "2000 / 3000",
+      "method": "Centrifugal Spun",
+      "methodShort": "Centrifugal Spun",
+      "description": "Deep burial, highways and heavy-load critical infrastructure."
+    }
+  ],
+  "sizes": [
+    {
+      "in": 12,
+      "joint": "Socket & Spigot",
+      "pipesPerTruck": 25
+    },
+    {
+      "in": 15,
+      "joint": "Socket & Spigot",
+      "pipesPerTruck": 18
+    },
+    {
+      "in": 18,
+      "joint": "Socket & Spigot",
+      "pipesPerTruck": null
+    },
+    {
+      "in": 21,
+      "joint": "Socket & Spigot",
+      "pipesPerTruck": null
+    },
+    {
+      "in": 24,
+      "joint": "Socket & Spigot",
+      "pipesPerTruck": 9
+    },
+    {
+      "in": 30,
+      "joint": "Tongue & Groove",
+      "pipesPerTruck": 4
+    },
+    {
+      "in": 36,
+      "joint": "Tongue & Groove",
+      "pipesPerTruck": null
+    },
+    {
+      "in": 42,
+      "joint": "Tongue & Groove",
+      "pipesPerTruck": null
+    },
+    {
+      "in": 48,
+      "joint": "Tongue & Groove",
+      "pipesPerTruck": null
+    }
+  ],
+  "selectorApplications": [
+    {
+      "id": "storm",
+      "label": "Storm Drain",
+      "rule": [
+        {
+          "maxIn": 24,
+          "class": "II"
+        },
+        {
+          "maxIn": 48,
+          "class": "III"
+        }
+      ]
+    },
+    {
+      "id": "sewerage",
+      "label": "Sewerage",
+      "rule": [
+        {
+          "maxIn": 24,
+          "class": "II"
+        },
+        {
+          "maxIn": 48,
+          "class": "III"
+        }
+      ]
+    },
+    {
+      "id": "culvert",
+      "label": "Road Culvert",
+      "rule": [
+        {
+          "maxIn": 36,
+          "class": "III"
+        },
+        {
+          "maxIn": 48,
+          "class": "IV"
+        }
+      ]
+    },
+    {
+      "id": "irrigation",
+      "label": "Irrigation",
+      "rule": [
+        {
+          "maxIn": 48,
+          "class": "II"
+        }
+      ]
+    },
+    {
+      "id": "cable",
+      "label": "Cable Duct",
+      "rule": [
+        {
+          "maxIn": 48,
+          "class": "II"
+        }
+      ]
+    }
+  ],
+  "applications": [
+    {
+      "icon": "droplets",
+      "title": "Storm Water Drainage",
+      "text": "Rain water and storm drain networks for roads, housing schemes and cities.",
+      "detail": "Storm water lines carry rain run-off from roads, housing schemes and city catchments to nalas and outfalls. Class II is normally used for shallow lines under light loads; Class III where lines run under roads or need extra strength. Sizes from 12\" for street drains up to 48\" for main collectors.",
+      "classes": "Class II / III",
+      "range": "12\"–48\""
+    },
+    {
+      "icon": "building",
+      "title": "Sewerage Lines",
+      "text": "Gravity sewer mains and trunk lines for municipal and private schemes.",
+      "detail": "Gravity sewers and trunk mains for municipal and private schemes. Smaller diameters use socket and spigot joints for aligned laying; larger lines use tongue and groove. Class II or III is chosen by depth and loading, as specified by the project consultant.",
+      "classes": "Class II / III",
+      "range": "12\"–36\""
+    },
+    {
+      "icon": "road",
+      "title": "Road & Highway Culverts",
+      "text": "Cross-drainage under roads and highways carrying heavy traffic loads.",
+      "detail": "Cross-drainage pipes under roads and highways carry traffic loads on top of the soil above them. Class III is the usual choice for road culverts; Class IV (Wall C, centrifugally spun) is used for larger diameters, heavy highway loading or deep fill.",
+      "classes": "Class III / IV",
+      "range": "24\"–48\""
+    },
+    {
+      "icon": "wheat",
+      "title": "Irrigation & Water Channels",
+      "text": "Water courses, canal crossings and farm drainage.",
+      "detail": "Water courses, canal crossings and farm drainage generally run shallow and away from heavy traffic, so Class II pipes in 12\" to 36\" are commonly used. Where a channel crosses under a road, a higher class may be specified.",
+      "classes": "Class II",
+      "range": "12\"–36\""
+    },
+    {
+      "icon": "zap",
+      "title": "Electrical & Cable Ducts",
+      "text": "Protective ducting for power, telecom and fibre cables.",
+      "detail": "RCC pipes protect power, telecom and fibre cables laid underground and at road crossings. Class II pipes from 12\" to 24\" are typical, giving a durable duct that can be extended in 8 ft lengths.",
+      "classes": "Class II",
+      "range": "12\"–24\""
+    },
+    {
+      "icon": "factory",
+      "title": "Industrial & Housing Projects",
+      "text": "Site drainage for factories, farmhouses and residential societies.",
+      "detail": "Site drainage for factories, farmhouses and residential societies, from internal street drains to boundary outfalls. Class II or III in 12\" to 48\", with phased supply scheduled to the site timeline.",
+      "classes": "Class II / III",
+      "range": "12\"–48\""
+    }
+  ],
+  "faq": {
+    "testing": "Every class is load tested with the three-edge bearing (D-load) test: Class II 1000/1500, Class III 1350/2000, Class IV 2000/3000. Test reports are issued for your project, and third-party lab testing can be arranged on request.",
+    "steel": "Detailed dimensions and steel details are shared in our technical data sheet. Tap below to request it on WhatsApp.",
+    "concrete": "We use OPC cement concrete. Cylinder/cube compressive strength tests are done, and absorption is tested to ASTM C-497.",
+    "certificates": "Load and strength test reports are issued for your project. Third-party lab testing can be arranged on request.",
+    "delivery": "Pipes are sold ex-factory from Karachi. Transport is arranged by the purchaser. We can share truck loading details for your size.",
+    "payment": "Payment terms and GST details are shared in the formal quotation.",
+    "phased": "Yes. For big projects production is scheduled to your site timeline and pipes are delivered in phases.",
+    "visit": "Clients and consultants are welcome to visit and inspect production before dispatch at our factory in Kathore, Super Highway, Karachi. Contact us on WhatsApp to arrange a visit.",
+    "location": "Our factory & office is at Kathore, Super Highway, Karachi, Pakistan. Open Mon–Sat 9:00 AM – 5:00 PM PKT. Please message us on WhatsApp before visiting.",
+    "rates": "Rates are shared on WhatsApp or in a formal quotation. Send your size, class and quantity and our team will reply quickly.",
+    "dataSheet": "Detailed dimensions and steel details are shared in our technical data sheet. Tap below to request it on WhatsApp."
+  },
+  "assistantRules": {
+    "consultantNote": "Final class as per your consultant's design.",
+    "noTruckData": "Our team will confirm the loading for this size."
+  }
+}

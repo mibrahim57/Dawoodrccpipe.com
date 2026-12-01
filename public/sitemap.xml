@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://dawoodrccpipe.com/</loc>
-  </url>
+  <url><loc>https://dawoodrccpipe.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://dawoodrccpipe.com/products/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://dawoodrccpipe.com/products/class-ii/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dawoodrccpipe.com/products/class-iii/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dawoodrccpipe.com/products/class-iv/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dawoodrccpipe.com/applications/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dawoodrccpipe.com/quality/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dawoodrccpipe.com/about/</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dawoodrccpipe.com/clients/</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dawoodrccpipe.com/contact/</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
 </urlset>

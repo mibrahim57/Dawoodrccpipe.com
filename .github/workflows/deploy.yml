@@ -35,6 +35,10 @@ jobs:
 
       - name: Build site
         run: npm run build
+        env:
+          # Optional repo variable (Settings → Secrets and variables → Actions → Variables).
+          # Empty = assistant runs in Guided mode. See assistant-worker/README.md.
+          NEXT_PUBLIC_ASSISTANT_URL: ${{ vars.NEXT_PUBLIC_ASSISTANT_URL }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
