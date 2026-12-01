@@ -59,7 +59,7 @@ export default function WhyChoose() {
         </p>
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[22px]">
           {cards.map((c) => (
-            <li key={c.title} className="rounded-2xl border border-[#EFE7D6] bg-cream p-7 lg:p-8">
+            <li key={c.title} className="rounded-2xl border border-line bg-alt p-7 lg:p-8">
               <span className="flex h-[52px] w-[52px] items-center justify-center rounded-[10px] border border-gold-edge bg-gold-tint text-gold-text">
                 <Icon name={c.icon} size={24} />
               </span>

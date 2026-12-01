@@ -132,7 +132,7 @@ export default function QuoteForm() {
             <option value="">Select diameter…</option>
             {SIZES.map((s) => (
               <option key={s.in} value={`${s.in}"`}>
-                {s.in}&quot; ({s.mm} mm)
+                {s.in}&quot;
               </option>
             ))}
             <option value="Other">Other</option>

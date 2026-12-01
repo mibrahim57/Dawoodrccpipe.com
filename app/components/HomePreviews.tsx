@@ -27,7 +27,7 @@ function PreviewHeader({ eyebrow, title, lead, id }: { eyebrow: string; title: s
 
 export function ProductsPreview() {
   return (
-    <section aria-labelledby="home-products" className="bg-cream py-16 sm:py-20 lg:py-24">
+    <section aria-labelledby="home-products" className="bg-page py-16 sm:py-20 lg:py-24">
       <div className="wrap">
         <PreviewHeader
           id="home-products"
@@ -48,7 +48,7 @@ export function ProductsPreview() {
 
 export function QualityPreview() {
   return (
-    <section aria-labelledby="home-quality" className="bg-sand py-16 sm:py-20 lg:py-24">
+    <section aria-labelledby="home-quality" className="bg-alt py-16 sm:py-20 lg:py-24">
       <div className="wrap">
         <PreviewHeader
           id="home-quality"

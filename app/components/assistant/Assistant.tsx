@@ -98,21 +98,21 @@ async function askAi(history: { role: "user" | "assistant"; content: string }[])
 
 function RecommendationCard({ card }: { card: Card }) {
   return (
-    <div className="max-w-[92%] overflow-hidden rounded-xl border border-[#EADFCA] bg-white text-[13px]">
+    <div className="max-w-[92%] overflow-hidden rounded-xl border border-line bg-white text-[13px]">
       <div className="flex items-center gap-1.5 bg-gold-tint px-3.5 py-2.5 font-bold text-gold-text">
         <Icon name="check" size={15} strokeWidth={2.6} />
         {card.title}
       </div>
       <dl>
         {card.rows.map(([k, v]) => (
-          <div key={k} className="flex justify-between gap-3 border-t border-[#F1EADB] px-3.5 py-1.5">
+          <div key={k} className="flex justify-between gap-3 border-t border-line-soft px-3.5 py-1.5">
             <dt className="text-[#6B6B6B]">{k}</dt>
             <dd className="text-right font-bold text-ink">{v}</dd>
           </div>
         ))}
       </dl>
       {card.note && (
-        <p className="border-t border-[#F1EADB] bg-[#FDFBF7] px-3.5 py-2 text-[11.5px] leading-snug text-[#6B6B6B]">
+        <p className="border-t border-line-soft bg-alt px-3.5 py-2 text-[11.5px] leading-snug text-[#6B6B6B]">
           {card.note}
         </p>
       )}
@@ -330,7 +330,7 @@ export default function Assistant() {
                     type="button"
                     onClick={dismissBubble}
                     aria-label="Dismiss message"
-                    className="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full text-[#888] hover:bg-sand hover:text-ink"
+                    className="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full text-muted hover:bg-alt hover:text-ink"
                   >
                     <Icon name="x" size={15} />
                   </button>
@@ -419,7 +419,7 @@ export default function Assistant() {
 
           <div
             ref={listRef}
-            className="flex flex-1 flex-col gap-2.5 overflow-y-auto bg-cream p-4"
+            className="flex flex-1 flex-col gap-2.5 overflow-y-auto bg-page p-4"
             aria-live="polite"
             aria-relevant="additions"
           >
@@ -434,11 +434,21 @@ export default function Assistant() {
               ) : (
                 <div key={m.id} className="flex flex-col items-start gap-2">
                   {m.text && (
-                    <p className="max-w-[88%] whitespace-pre-line rounded-[14px] rounded-tl-[4px] border border-[#EEE5D3] bg-white px-3.5 py-2.5 text-[14px] leading-normal text-ink">
+                    <p className="max-w-[88%] whitespace-pre-line rounded-[14px] rounded-tl-[4px] border border-line bg-white px-3.5 py-2.5 text-[14px] leading-normal text-ink">
                       {m.text}
                     </p>
                   )}
                   {m.card && <RecommendationCard card={m.card} />}
+                  {m.action && (
+                    <a
+                      href={m.action.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-whatsapp min-h-[40px] rounded-[10px] px-4 py-2 text-[13.5px]"
+                    >
+                      <WhatsAppIcon size={17} /> {m.action.label}
+                    </a>
+                  )}
                   {m.chips && (
                     <div className="flex flex-wrap gap-1.5">
                       {m.chips.map((c) => (
@@ -457,7 +467,7 @@ export default function Assistant() {
               )
             )}
             {typing && (
-              <p className="flex w-fit gap-1 rounded-[14px] rounded-tl-[4px] border border-[#EEE5D3] bg-white px-4 py-3" aria-label="Assistant is typing">
+              <p className="flex w-fit gap-1 rounded-[14px] rounded-tl-[4px] border border-line bg-white px-4 py-3" aria-label="Assistant is typing">
                 <span className="h-2 w-2 animate-bounce rounded-full bg-gold [animation-delay:-.3s]" />
                 <span className="h-2 w-2 animate-bounce rounded-full bg-gold [animation-delay:-.15s]" />
                 <span className="h-2 w-2 animate-bounce rounded-full bg-gold" />
@@ -486,7 +496,7 @@ export default function Assistant() {
                 maxLength={1000}
                 autoComplete="off"
                 placeholder="Type in English or Roman Urdu…"
-                className="min-w-0 flex-1 rounded-full border border-[#E3DCCD] px-4 py-2.5 text-[16px] text-ink placeholder:text-[#8A8A8A] focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/25 sm:text-[14px]"
+                className="min-w-0 flex-1 rounded-full border border-line px-4 py-2.5 text-[16px] text-ink placeholder:text-[#8A8A8A] focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/25 sm:text-[14px]"
               />
               <button
                 type="submit"

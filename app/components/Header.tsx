@@ -148,7 +148,7 @@ export default function Header() {
                           <Link
                             href={c.href}
                             onClick={() => setDropdown(false)}
-                            className={`block px-4 py-2.5 text-[15px] font-semibold hover:bg-cream hover:text-gold-hover ${
+                            className={`block px-4 py-2.5 text-[15px] font-semibold hover:bg-page hover:text-gold-hover ${
                               isActive(pathname, c.href) && !c.href.includes("#") ? "text-gold-text" : "text-ink"
                             }`}
                           >
@@ -170,7 +170,7 @@ export default function Header() {
           </Link>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-sand xl:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-alt xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}

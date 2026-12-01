@@ -9,8 +9,7 @@ const columns: { title: string; links: { href: string; label: string; external?:
     links: [
       { href: "/products/class-ii/", label: "Class II Pipes" },
       { href: "/products/class-iii/", label: "Class III Pipes" },
-      { href: "/products/class-iv/", label: "Class IV Pipes" },
-      { href: "/products/#size-chart", label: "Size Chart" }
+      { href: "/products/class-iv/", label: "Class IV Pipes" }
     ]
   },
   {
@@ -35,7 +34,7 @@ const columns: { title: string; links: { href: string; label: string; external?:
 
 export default function Footer() {
   return (
-    <footer className="bg-parchment pb-32 pt-14 text-[#555] lg:pb-40 lg:pt-16">
+    <footer className="bg-footer pb-32 pt-14 text-[#555] lg:pb-40 lg:pt-16">
       <div className="wrap">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
           <div>
@@ -77,7 +76,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col gap-5 border-t border-[#D8CFBD] pt-6 text-[13px] lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-10 flex flex-col gap-5 border-t border-[#CBC8C2] pt-6 text-[13px] lg:flex-row lg:items-center lg:justify-between">
           <p>
             © <CurrentYear /> Dawood RCC Pipe, Karachi, Pakistan. Established 1967.
           </p>

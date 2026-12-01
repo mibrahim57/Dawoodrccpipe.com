@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import DataSheetBox from "../../components/DataSheetBox";
 import { WhatsAppIcon } from "../../components/Icons";
 import JsonLd from "../../components/JsonLd";
 import PageHeader from "../../components/PageHeader";
@@ -11,7 +12,6 @@ import {
   COMPANY,
   CONSULTANT_NOTE,
   PIPE_LENGTH_FT,
-  SIZES,
   type ClassId,
   classSlug,
   classesInLabel,
@@ -67,7 +67,6 @@ export default async function ClassPage({ params }: Props) {
 
   const apps = APPLICATIONS.filter((a) => classesInLabel(a.classes).includes(cls.id));
   const others = CLASSES.filter((c) => c.id !== cls.id);
-  const wallKey = cls.wall === "C" ? "wallC" : "wallB";
   const path = `/products/${slug}/`;
 
   const specs: [string, string][] = [
@@ -76,7 +75,7 @@ export default async function ClassPage({ params }: Props) {
     ["Wall type", `Wall ${cls.wall}`],
     ["Manufacturing method", cls.method],
     ["Length", `${PIPE_LENGTH_FT} ft`],
-    ["Diameters", '12" – 48" (300 – 1200 mm)'],
+    ["Diameters", '12" – 48"'],
     ["Joints", 'Socket & Spigot up to 24"; Tongue & Groove 30" and above']
   ];
 
@@ -122,8 +121,8 @@ export default async function ClassPage({ params }: Props) {
             ["Length", `${PIPE_LENGTH_FT} ft`],
             ["Sizes", '12" – 48"']
           ].map(([k, v]) => (
-            <div key={k} className="rounded-lg border border-[#E6D3A8] bg-white/90 px-4 py-2.5">
-              <dt className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#777]">{k}</dt>
+            <div key={k} className="rounded-lg border border-gold-edge bg-white/90 px-4 py-2.5">
+              <dt className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">{k}</dt>
               <dd className="text-lg font-bold text-gold-text">{v}</dd>
             </div>
           ))}
@@ -139,7 +138,7 @@ export default async function ClassPage({ params }: Props) {
             <table className="w-full overflow-hidden rounded-xl border border-line text-left text-[15px]">
               <tbody>
                 {specs.map(([k, v]) => (
-                  <tr key={k} className="border-t border-[#EEE] first:border-t-0 odd:bg-[#FBF8F2]">
+                  <tr key={k} className="border-t border-[#EEE] first:border-t-0 odd:bg-alt">
                     <th scope="row" className="w-[42%] px-5 py-3 font-semibold text-[#555]">
                       {k}
                     </th>
@@ -149,13 +148,16 @@ export default async function ClassPage({ params }: Props) {
               </tbody>
             </table>
             <p className="mt-3 text-sm text-muted">{CONSULTANT_NOTE}</p>
+            <div className="mt-6">
+              <DataSheetBox />
+            </div>
           </div>
 
           <div>
             <h2 className="sub-heading !mt-0">Recommended Applications</h2>
             <ul className="grid gap-3">
               {apps.map((a) => (
-                <li key={a.title} className="rounded-xl border border-line bg-cream p-4">
+                <li key={a.title} className="rounded-xl border border-line bg-page p-4">
                   <p className="font-bold text-ink">{a.title}</p>
                   <p className="mt-0.5 text-[14.5px] text-muted">{a.text}</p>
                   <p className="mt-2 flex flex-wrap gap-2">
@@ -172,36 +174,12 @@ export default async function ClassPage({ params }: Props) {
         </div>
       </section>
 
-      <section aria-labelledby="sizes-title" className="border-y border-line bg-cream py-14 sm:py-16">
+      <section aria-labelledby="joints-title" className="border-y border-line bg-page py-14 sm:py-16">
         <div className="wrap">
-          <h2 id="sizes-title" className="sub-heading !mt-0">
-            {cls.name} Sizes &amp; Wall {cls.wall} Thickness
+          <h2 id="joints-title" className="sub-heading !mt-0">
+            {cls.name} Joints
           </h2>
-          <div className="overflow-x-auto rounded-xl border border-[#E9E3D6] bg-white" role="region" aria-label={`${cls.name} sizes`} tabIndex={0}>
-            <table className="w-full min-w-[520px] border-collapse text-left text-[15px]">
-              <thead>
-                <tr className="border-b-2 border-gold bg-[#F1EAD9] text-ink">
-                  <th scope="col" className="px-5 py-3.5 font-semibold">Diameter</th>
-                  <th scope="col" className="px-5 py-3.5 font-semibold">Wall {cls.wall} thickness</th>
-                  <th scope="col" className="px-5 py-3.5 font-semibold">Joint</th>
-                  <th scope="col" className="px-5 py-3.5 font-semibold">Length</th>
-                </tr>
-              </thead>
-              <tbody>
-                {SIZES.map((s) => (
-                  <tr key={s.in} className="border-t border-[#EEE] odd:bg-[#FBF8F2]">
-                    <th scope="row" className="whitespace-nowrap px-5 py-3 font-normal">
-                      <b>{s.in}&quot;</b> ({s.mm} mm)
-                    </th>
-                    <td className="whitespace-nowrap px-5 py-3">{s[wallKey]}</td>
-                    <td className="whitespace-nowrap px-5 py-3">{s.joint}</td>
-                    <td className="whitespace-nowrap px-5 py-3">{PIPE_LENGTH_FT} ft</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2">
             <div className="rounded-xl border border-line bg-white p-5">
               <h3 className="font-sans text-lg font-bold text-ink">Socket &amp; Spigot (12&quot; – 24&quot;)</h3>
               <p className="mt-1 text-[14.5px] text-muted">
@@ -218,10 +196,7 @@ export default async function ClassPage({ params }: Props) {
             </div>
           </div>
           <p className="mt-4 text-sm text-muted">
-            Wall thickness as per ASTM C-76. Other wall types on request.{" "}
-            <Link href="/products/#size-chart" className="font-semibold text-gold-text hover:text-gold-hover">
-              Full size chart (Wall A, B and C)
-            </Link>
+            {cls.name} is supplied in Wall {cls.wall} as per ASTM C-76. Other wall types on request.
           </p>
         </div>
       </section>
@@ -232,7 +207,7 @@ export default async function ClassPage({ params }: Props) {
         defaultSize={SELECTOR_PRESET[cls.id].size}
       />
 
-      <section aria-labelledby="quote-cta" className="bg-cream py-14 sm:py-16">
+      <section aria-labelledby="quote-cta" className="bg-page py-14 sm:py-16">
         <div className="wrap">
           <div className="flex flex-col gap-5 rounded-2xl border border-line bg-white p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
             <div>

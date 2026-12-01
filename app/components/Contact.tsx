@@ -54,7 +54,7 @@ const details = [
 
 export default function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="bg-sand py-16 sm:py-20 lg:py-24">
+    <section id="contact" aria-labelledby="contact-title" className="bg-alt py-16 sm:py-20 lg:py-24">
       <div className="wrap">
         <p className="eyebrow">Get In Touch</p>
         <h2 id="contact-title" className="section-title">
@@ -82,7 +82,7 @@ export default function Contact() {
                     <Icon name={d.icon} size={20} />
                   </span>
                   <span>
-                    <span className="block text-xs font-bold uppercase tracking-[0.14em] text-[#777]">{d.title}</span>
+                    <span className="block text-xs font-bold uppercase tracking-[0.14em] text-muted">{d.title}</span>
                     <span className="mt-0.5 block text-[15px] leading-snug text-ink">{d.body}</span>
                   </span>
                 </li>

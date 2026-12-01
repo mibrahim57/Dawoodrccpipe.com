@@ -12,6 +12,7 @@ import {
   type ClassId,
   type LengthUnit,
   buildRecommendation,
+  dataSheetUrl,
   getSelectorApplication,
   getSize,
   pipesForLength,
@@ -117,7 +118,8 @@ export function parseSize(t: string): number | undefined {
   }
   const mm = t.match(/(\d{3,4})\s*mm/);
   if (mm) {
-    const found = SIZES.find((s) => s.mm === Number(mm[1]));
+    // Nominal diameter in mm = inches × 25 (300 mm = 12", 1200 mm = 48").
+    const found = SIZES.find((s) => s.in * 25 === Number(mm[1]));
     if (found) return found.in;
   }
   const bare = t.match(/^\s*(\d{2})\s*$/);
@@ -154,7 +156,7 @@ function recommend(data: Collected): { classId: ClassId; card: Card; extra?: str
   const rec = buildRecommendation(classId, size);
   const rows: [string, string][] = [
     ["Diameter", sizeLabel(size)],
-    ["Wall", `Wall ${rec.wall}`],
+    ["Wall", rec.wall],
     ["D-Load", rec.dLoad],
     ["Joint · Length", `${rec.joint} · ${rec.lengthFt} ft`]
   ];
@@ -257,6 +259,20 @@ function finishRecommendation(state: GuidedState): [GuidedState, BotMessage[]] {
 
 function faq(key: keyof typeof FAQ, state: GuidedState): [GuidedState, BotMessage[]] {
   return [state, [{ text: FAQ[key], chips: MENU_CHIPS }]];
+}
+
+/** Detailed dimensions are only shared via the technical data sheet (no numbers in the chat). */
+function dataSheetReply(state: GuidedState): [GuidedState, BotMessage[]] {
+  return [
+    state,
+    [
+      {
+        text: FAQ.dataSheet,
+        action: { label: "Request Data Sheet on WhatsApp", href: dataSheetUrl() },
+        chips: MENU_CHIPS
+      }
+    ]
+  ];
 }
 
 function quoteNext(state: GuidedState): [GuidedState, BotMessage[]] {
@@ -452,6 +468,16 @@ function freeText(state: GuidedState, t: string): [GuidedState, BotMessage[]] {
     return [{ ...initialState, data: d }, [{ text: FAQ.rates, chips: [{ label: "💬 Get a quotation", value: "__quote" }, ...MENU_CHIPS.slice(0, 2)] }]];
   }
 
+  // Wall thickness, dimensions, steel details, size chart: never give numbers, offer the data sheet.
+  if (
+    has(t, [
+      "thickness", "thick", "motai", "mota", "dimension", "size chart", "data sheet", "datasheet",
+      "specification sheet", "spec sheet", "drawing", "steel", "sariya", "sarya", "cage", "reinforcement",
+      "wall a", "wall b", "wall c"
+    ])
+  )
+    return dataSheetReply({ ...state, data: d });
+
   // Enough info for a direct recommendation (e.g. "road culvert 24 inch 350 metre, trucks guzrenge")
   if (d.appId && d.sizeIn) {
     return finishRecommendation({ flow: "find", step: "", data: d });
@@ -475,7 +501,6 @@ function freeText(state: GuidedState, t: string): [GuidedState, BotMessage[]] {
   }
 
   if (has(t, ["test", "d-load", "dload", "three-edge", "bearing"])) return faq("testing", state);
-  if (has(t, ["steel", "sariya", "sarya", "cage", "reinforcement"])) return faq("steel", state);
   if (has(t, ["concrete", "cement", "strength", "absorption", "cube", "cylinder"])) return faq("concrete", state);
   if (has(t, ["certificate", "report", "third party", "third-party", "lab"])) return faq("certificates", state);
   if (has(t, ["deliver", "transport", "shipping", "bhej", "pohncha", "site par"])) return faq("delivery", state);
@@ -519,7 +544,7 @@ export function cardFromAi(rec: { class?: string; diameter_in?: number; length?:
   const r = buildRecommendation(cls, size);
   const rows: [string, string][] = [
     ["Diameter", sizeLabel(size)],
-    ["Wall", `Wall ${r.wall}`],
+    ["Wall", r.wall],
     ["D-Load", r.dLoad],
     ["Joint · Length", `${r.joint} · ${r.lengthFt} ft`]
   ];

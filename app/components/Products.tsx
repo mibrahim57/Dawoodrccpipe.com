@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { APPLICATIONS, CLASSES, SIZES, PIPE_LENGTH_FT, classSlug } from "../data/pipes";
+import { APPLICATIONS, CLASSES, PIPE_LENGTH_FT, classSlug } from "../data/pipes";
 import { Icon } from "./Icons";
 
 /** The 6 application cards ("Where Our Pipes Are Used"). */
@@ -42,9 +42,9 @@ export function ClassCards() {
           <article
             key={c.id}
             id={classSlug(c.id)}
-            className="flex scroll-mt-24 flex-col overflow-hidden rounded-[14px] border border-[#E9E3D6] bg-white"
+            className="flex scroll-mt-24 flex-col overflow-hidden rounded-[14px] border border-line bg-white"
           >
-            <div className="border-b-[3px] border-gold bg-[linear-gradient(135deg,#F6EFE1,#ECE3D1)] p-6">
+            <div className="border-b-[3px] border-gold bg-[linear-gradient(135deg,#F7F6F4,#E6E4E0)] p-6">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">ASTM C-76 · Wall {c.wall}</p>
               <h3 className="mt-1.5 font-serif text-[2.1rem] font-bold leading-none text-ink">{c.name}</h3>
               <p className="mt-3 text-[14.5px] leading-normal text-[#555]">{c.description}</p>
@@ -52,14 +52,14 @@ export function ClassCards() {
             <dl className="grid grid-cols-2">
               {specs.map((s, i) => (
                 <div key={s.k} className={`border-[#EEE] px-5 py-4 ${i % 2 === 0 ? "border-r" : ""} ${i >= 2 ? "border-t" : ""}`}>
-                  <dt className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#888]">{s.k}</dt>
+                  <dt className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">{s.k}</dt>
                   <dd className="mt-0.5 text-[15px] font-bold text-ink">{s.v}</dd>
                 </div>
               ))}
             </dl>
             <Link
               href={`/products/${classSlug(c.id)}/`}
-              className="mt-auto flex items-center justify-between border-t border-[#EEE] px-5 py-3.5 text-[15px] font-bold text-gold-text hover:bg-cream hover:text-gold-hover"
+              className="mt-auto flex items-center justify-between border-t border-[#EEE] px-5 py-3.5 text-[15px] font-bold text-gold-text hover:bg-page hover:text-gold-hover"
             >
               View {c.name} details <span aria-hidden="true">→</span>
             </Link>
@@ -70,52 +70,3 @@ export function ClassCards() {
   );
 }
 
-/** Full size & wall thickness chart. */
-export function SizeChart() {
-  return (
-    <>
-      <div
-        className="overflow-x-auto rounded-xl border border-[#E9E3D6] bg-white"
-        role="region"
-        aria-label="Size and wall thickness chart"
-        tabIndex={0}
-      >
-        <table className="w-full min-w-[720px] border-collapse text-left text-[15px]">
-          <caption className="sr-only">
-            ASTM C-76 RCC pipe diameters with Wall A, Wall B and Wall C thickness and joint type
-          </caption>
-          <thead>
-            <tr className="border-b-2 border-gold bg-[#F1EAD9] text-ink">
-              <th scope="col" className="px-5 py-3.5 font-semibold">Diameter</th>
-              <th scope="col" className="px-5 py-3.5 font-semibold">Wall A</th>
-              <th scope="col" className="px-5 py-3.5 font-semibold">
-                Wall B <span className="text-gold-text">(standard for Class II / III)</span>
-              </th>
-              <th scope="col" className="px-5 py-3.5 font-semibold">
-                Wall C <span className="text-gold-text">(standard for Class IV)</span>
-              </th>
-              <th scope="col" className="px-5 py-3.5 font-semibold">Joint</th>
-            </tr>
-          </thead>
-          <tbody>
-            {SIZES.map((s) => (
-              <tr key={s.in} className="border-t border-[#EEE] odd:bg-[#FBF8F2]">
-                <th scope="row" className="whitespace-nowrap px-5 py-3 font-normal">
-                  <b>{s.in}&quot;</b> ({s.mm} mm)
-                </th>
-                <td className="whitespace-nowrap px-5 py-3">{s.wallA}</td>
-                <td className="whitespace-nowrap px-5 py-3">{s.wallB}</td>
-                <td className="whitespace-nowrap px-5 py-3">{s.wallC}</td>
-                <td className="whitespace-nowrap px-5 py-3">{s.joint}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="mt-3.5 text-sm text-muted">
-        Wall thickness as per ASTM C-76. Class II / III normally supplied in Wall B and Class IV in Wall C; Wall A and
-        other combinations on request. Also to AASHTO M-170.
-      </p>
-    </>
-  );
-}

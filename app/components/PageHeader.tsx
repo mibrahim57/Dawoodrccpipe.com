@@ -21,7 +21,7 @@ export default function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-line bg-sand">
+    <section className="relative overflow-hidden border-b border-line bg-alt">
       <img
         src="/images/factory/hero-yard-sm.jpg"
         alt=""
@@ -31,7 +31,7 @@ export default function PageHeader({
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(90deg,rgba(246,242,234,.98)_0%,rgba(246,242,234,.94)_55%,rgba(246,242,234,.7)_100%)]"
+        className="absolute inset-0 bg-[linear-gradient(90deg,rgba(236,235,232,.98)_0%,rgba(236,235,232,.94)_55%,rgba(236,235,232,.7)_100%)]"
       />
       <div className="wrap relative py-10 sm:py-14">
         <JsonLd data={breadcrumbJsonLd(crumbs)} />

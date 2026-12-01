@@ -17,7 +17,7 @@ export default function Hero() {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative flex flex-col overflow-hidden bg-sand lg:min-h-[calc(100svh-96px)]"
+      className="relative flex flex-col overflow-hidden bg-alt lg:min-h-[calc(100svh-96px)]"
     >
       {/* Photo area: ends exactly at the stats bar so the bottom fade blends into it. */}
       <div className="relative flex flex-1 items-center">
@@ -37,12 +37,12 @@ export default function Hero() {
         {/* <768px: photo in the top part under a light vertical wash. 768–1023px: vertical wash. ≥1024px: left-to-right gradient, photo strong on the right. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(250,247,241,.75)_0%,rgba(250,247,241,.9)_22%,rgba(250,247,241,.97)_100%)] md:bg-[linear-gradient(180deg,rgba(250,247,241,.95)_0%,rgba(250,247,241,.9)_55%,rgba(250,247,241,.82)_100%)] lg:bg-[linear-gradient(90deg,rgba(250,247,241,.97)_0%,rgba(250,247,241,.92)_35%,rgba(250,247,241,.55)_60%,rgba(250,247,241,.08)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(236,235,232,.75)_0%,rgba(236,235,232,.9)_22%,rgba(236,235,232,.97)_100%)] md:bg-[linear-gradient(180deg,rgba(236,235,232,.95)_0%,rgba(236,235,232,.9)_55%,rgba(236,235,232,.82)_100%)] lg:bg-[linear-gradient(90deg,rgba(236,235,232,.97)_0%,rgba(236,235,232,.92)_35%,rgba(236,235,232,.55)_60%,rgba(236,235,232,.08)_100%)]"
         />
         {/* Soft bottom fade into the stats bar */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(180deg,transparent_75%,rgba(250,247,241,.85)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(180deg,transparent_75%,rgba(236,235,232,.85)_100%)]"
         />
         <div className="wrap relative pb-12 pt-8 sm:pt-14 lg:py-8">
           <div className="max-w-[680px]">
@@ -67,7 +67,7 @@ export default function Hero() {
               {chips.map((c, i) => (
                 <li
                   key={i}
-                  className="rounded border border-[#D9D1C1] bg-white/80 px-3.5 py-2 text-sm font-semibold text-[#333]"
+                  className="rounded border border-line bg-white/80 px-3.5 py-2 text-sm font-semibold text-[#333]"
                 >
                   {c}
                 </li>
@@ -91,29 +91,29 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="relative border-t border-[#E6DECE] bg-white/90">
+      <div className="relative border-t border-line bg-white/90">
         {/* ≥1024px: right padding reserves room for the floating robot + WhatsApp row (≈257px from the viewport
             edge + 12px), minus the space the centred container already leaves; 0 on very wide screens. */}
-        <dl className="wrap grid grid-cols-1 divide-y divide-[#E6DECE] sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:pr-[max(0px,calc(269px-max(32px,calc((100vw-1312px)/2+32px))))]">
+        <dl className="wrap grid grid-cols-1 divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:pr-[max(0px,calc(269px-max(32px,calc((100vw-1312px)/2+32px))))]">
           <div className="py-5 sm:py-6 sm:pr-6">
             <dt className="sr-only">Years of manufacturing</dt>
             <dd className="whitespace-nowrap font-sans text-4xl font-bold text-gold-hover lg:text-[1.9rem] xl:text-[2.4rem] 2xl:text-[2.75rem]">
               <YearsSinceFounded />+
             </dd>
             <dd className="mt-0.5 text-[15px] font-semibold text-[#222]">Years of Manufacturing</dd>
-            <dd className="text-[13px] text-[#777]">Est. 1967, Karachi</dd>
+            <dd className="text-[13px] text-muted">Est. 1967, Karachi</dd>
           </div>
           <div className="py-5 sm:px-6 sm:py-6 2xl:px-10">
             <dt className="sr-only">Pipe classes</dt>
             <dd className="whitespace-nowrap font-sans text-4xl font-bold text-gold-hover lg:text-[1.9rem] xl:text-[2.4rem] 2xl:text-[2.75rem]">Class II–IV</dd>
             <dd className="mt-0.5 text-[15px] font-semibold text-[#222]">ASTM C-76 Pipe Classes</dd>
-            <dd className="text-[13px] text-[#777]">Wall B &amp; Wall C</dd>
+            <dd className="text-[13px] text-muted">Wall B &amp; Wall C</dd>
           </div>
           <div className="py-5 sm:py-6 sm:pl-6 2xl:pl-10">
             <dt className="sr-only">Diameter range</dt>
             <dd className="whitespace-nowrap font-sans text-4xl font-bold text-gold-hover lg:text-[1.9rem] xl:text-[2.4rem] 2xl:text-[2.75rem]">12&quot;–48&quot;</dd>
             <dd className="mt-0.5 text-[15px] font-semibold text-[#222]">Diameter Range</dd>
-            <dd className="text-[13px] text-[#777]">300 mm – 1200 mm</dd>
+            <dd className="text-[13px] text-muted">Nominal diameters</dd>
           </div>
         </dl>
       </div>

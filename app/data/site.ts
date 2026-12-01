@@ -22,8 +22,7 @@ export const NAV_ITEMS: NavItem[] = [
     children: [
       { href: "/products/class-ii/", label: "Class II Pipes" },
       { href: "/products/class-iii/", label: "Class III Pipes" },
-      { href: "/products/class-iv/", label: "Class IV Pipes" },
-      { href: "/products/#size-chart", label: "Size Chart" }
+      { href: "/products/class-iv/", label: "Class IV Pipes" }
     ]
   },
   { href: "/applications/", label: "Applications" },

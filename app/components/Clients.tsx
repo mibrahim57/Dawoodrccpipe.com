@@ -74,7 +74,7 @@ function ClientCard({ client }: { client: Client }) {
 
 export default function Clients() {
   return (
-    <section id="clients" aria-labelledby="clients-title" className="border-t border-line bg-sand py-16 sm:py-20 lg:py-24">
+    <section id="clients" aria-labelledby="clients-title" className="border-t border-line bg-alt py-16 sm:py-20 lg:py-24">
       <div className="wrap">
         <p className="eyebrow">Our Clients</p>
         <h2 id="clients-title" className="section-title">

@@ -132,7 +132,7 @@ export default function FactoryGallery() {
               onClick={handleClose}
               autoFocus
               aria-label="Close photo"
-              className="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink shadow hover:bg-sand"
+              className="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink shadow hover:bg-alt"
             >
               <Icon name="x" size={22} />
             </button>

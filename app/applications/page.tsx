@@ -24,7 +24,7 @@ export default function ApplicationsPage() {
         title="Where Our RCC Pipes Are Used"
         lead="Six common uses for ASTM C-76 RCC pipes, with the class and size range normally specified for each. Final class as per your consultant's design."
       />
-      <section aria-label="Applications" className="bg-cream py-14 sm:py-16">
+      <section aria-label="Applications" className="bg-page py-14 sm:py-16">
         <div className="wrap">
           <ul className="grid gap-5 md:grid-cols-2">
             {APPLICATIONS.map((a) => {
@@ -43,8 +43,8 @@ export default function ApplicationsPage() {
                   </div>
                   <p className="mt-4 text-[15px] leading-relaxed text-[#444]">{a.detail}</p>
                   <dl className="mt-4 grid grid-cols-2 gap-3">
-                    <div className="rounded-lg bg-cream px-4 py-3">
-                      <dt className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#777]">Recommended class</dt>
+                    <div className="rounded-lg bg-page px-4 py-3">
+                      <dt className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">Recommended class</dt>
                       <dd className="mt-0.5 font-bold text-ink">
                         {classes.map((c, i) => (
                           <span key={c}>
@@ -56,8 +56,8 @@ export default function ApplicationsPage() {
                         ))}
                       </dd>
                     </div>
-                    <div className="rounded-lg bg-cream px-4 py-3">
-                      <dt className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#777]">Typical sizes</dt>
+                    <div className="rounded-lg bg-page px-4 py-3">
+                      <dt className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">Typical sizes</dt>
                       <dd className="mt-0.5 font-bold text-ink">{a.range}</dd>
                     </div>
                   </dl>

@@ -1,11 +1,12 @@
 import PageHeader from "../components/PageHeader";
-import { ApplicationsGrid, ClassCards, SizeChart } from "../components/Products";
+import DataSheetBox from "../components/DataSheetBox";
+import { ApplicationsGrid, ClassCards } from "../components/Products";
 import { pageMetadata } from "../lib/seo";
 
 export const metadata = pageMetadata({
   title: 'RCC Pipes – ASTM C-76 Class II, III & IV, 12" to 48" | Dawood RCC Pipe',
   description:
-    'ASTM C-76 reinforced cement concrete pipes in Class II, III and IV, 12" to 48" (300–1200 mm), 8 ft length, Wall B and Wall C. Size and wall thickness chart. Made in Karachi.',
+    'ASTM C-76 reinforced cement concrete pipes in Class II, III and IV, 12" to 48", 8 ft length, Wall B and Wall C. Technical data sheet on request. Made in Karachi.',
   path: "/products/"
 });
 
@@ -22,7 +23,7 @@ export default function ProductsPage() {
         lead="Reinforced cement concrete pipes in Class II, III and IV, manufactured in Karachi for drainage, sewerage, culverts and utility works."
       />
 
-      <section aria-labelledby="classes-title" className="bg-cream py-14 sm:py-16">
+      <section aria-labelledby="classes-title" className="bg-page py-14 sm:py-16">
         <div className="wrap">
           <h2 id="classes-title" className="sub-heading !mt-0">
             ASTM C-76 Pipe Classes
@@ -40,12 +41,12 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <section id="size-chart" aria-labelledby="size-chart-title" className="scroll-mt-24 bg-cream py-14 sm:py-16">
+      <section aria-labelledby="data-sheet-title" className="bg-page py-14 sm:py-16">
         <div className="wrap">
-          <h2 id="size-chart-title" className="sub-heading !mt-0">
-            Size &amp; Wall Thickness Chart
+          <h2 id="data-sheet-title" className="sub-heading !mt-0">
+            Technical Data Sheet on Request
           </h2>
-          <SizeChart />
+          <DataSheetBox id="data-sheet" />
         </div>
       </section>
     </>

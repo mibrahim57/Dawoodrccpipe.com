@@ -27,7 +27,7 @@ export default function FactoryMap({
         <h2 id={`${id}-title`} className="section-title">
           {heading}
         </h2>
-        <div className={`relative mt-8 overflow-hidden rounded-2xl border border-line bg-sand ${height}`}>
+        <div className={`relative mt-8 overflow-hidden rounded-2xl border border-line bg-alt ${height}`}>
           <iframe
             src={COMPANY.mapEmbedUrl}
             title="Dawood RCC Pipe – Kathore, Super Highway, Karachi"

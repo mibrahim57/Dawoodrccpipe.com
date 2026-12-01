@@ -12,12 +12,10 @@ export interface PipeClass {
   description: string;
 }
 
+/** Per-size data. Wall thickness and other detailed dimensions are deliberately NOT on the site
+ *  (shared via the technical data sheet on request). */
 export interface PipeSize {
   in: number;
-  mm: number;
-  wallA: string;
-  wallB: string;
-  wallC: string;
   joint: string;
   pipesPerTruck: number | null;
 }
@@ -98,14 +96,18 @@ export function upgradeClass(id: ClassId, steps: number): ClassId {
   return CLASS_ORDER[idx];
 }
 
-/** e.g. 'B · 3" (75 mm)' */
-export function wallFor(classId: ClassId, size: PipeSize): string {
-  const cls = getClass(classId);
-  return `${cls.wall} · ${cls.wall === "C" ? size.wallC : size.wallB}`;
+/** Wall type as a word only, e.g. "Type B" (no thickness). */
+export function wallFor(classId: ClassId): string {
+  return `Type ${getClass(classId).wall}`;
 }
 
 export function sizeLabel(size: PipeSize): string {
-  return `${size.in}" (${size.mm} mm)`;
+  return `${size.in}"`;
+}
+
+/** WhatsApp link requesting the technical data sheet. */
+export function dataSheetUrl(): string {
+  return whatsappUrl(data.company.dataSheetMessage);
 }
 
 export interface Recommendation {
@@ -125,7 +127,7 @@ export function buildRecommendation(classId: ClassId, size: PipeSize): Recommend
     classId,
     className: `ASTM C-76 ${cls.name}`,
     size,
-    wall: wallFor(classId, size),
+    wall: wallFor(classId),
     dLoad: cls.dLoad,
     method: cls.method,
     joint: size.joint,

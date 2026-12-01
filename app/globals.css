@@ -30,7 +30,7 @@
   }
 
   body {
-    @apply bg-cream font-sans text-ink antialiased;
+    @apply bg-page font-sans text-ink antialiased;
     overflow-x: hidden;
   }
 
@@ -97,7 +97,7 @@
   }
 
   .field {
-    @apply w-full rounded-lg border border-[#DDD5C5] bg-white px-3.5 py-3 text-base text-ink placeholder:text-[#9A9A9A] focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/25;
+    @apply w-full rounded-lg border border-line bg-white px-3.5 py-3 text-base text-ink placeholder:text-[#9A9A9A] focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/25;
   }
 }
 

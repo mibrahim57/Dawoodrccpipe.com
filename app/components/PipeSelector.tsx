@@ -11,6 +11,7 @@ import {
   recommendClass,
   whatsappUrl
 } from "../data/pipes";
+import { DataSheetLine } from "./DataSheetBox";
 import { WhatsAppIcon } from "./Icons";
 
 function Chip({
@@ -30,7 +31,7 @@ function Chip({
       className={`min-h-[44px] rounded-lg border px-4 py-2 text-[15px] font-semibold transition-colors ${
         active
           ? "border-gold bg-gold text-white"
-          : "border-[#DDD5C5] bg-white text-[#333] hover:border-gold hover:text-gold-text"
+          : "border-line bg-white text-[#333] hover:border-gold hover:text-gold-text"
       }`}
     >
       {children}
@@ -63,7 +64,7 @@ export default function PipeSelector({
   const message = `Assalam o Alaikum, I need a quotation for ${inches}" ASTM C-76 Class ${rec.classId} RCC pipes for ${appLabel}. Quantity: `;
 
   const specs = [
-    { k: "Wall", v: `Wall ${rec.wall}` },
+    { k: "Wall", v: rec.wall }, // "Type B" / "Type C" (no thickness)
     { k: "D-Load", v: rec.dLoad },
     { k: "Method", v: rec.method },
     { k: "Joint", v: rec.joint }
@@ -96,12 +97,12 @@ export default function PipeSelector({
       </div>
 
       <div
-        className="overflow-hidden rounded-2xl border border-line border-t-[3px] border-t-gold bg-cream p-5 sm:p-7"
+        className="overflow-hidden rounded-2xl border border-line border-t-[3px] border-t-gold bg-alt p-5 sm:p-7"
         aria-live="polite"
       >
         {/* Re-keyed on change so the result fades in */}
         <div key={`${appId}-${inches}`} className="animate-fade-in-fast">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#777]">Recommended</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">Recommended</p>
           <p className="mt-1 font-sans text-2xl font-bold text-gold-text sm:text-[1.75rem]">{rec.className}</p>
           <dl className="mt-5 grid grid-cols-2 overflow-hidden rounded-xl border border-line bg-white">
             {specs.map((s, i) => (
@@ -109,12 +110,12 @@ export default function PipeSelector({
                 key={s.k}
                 className={`border-line px-4 py-3 ${i % 2 === 0 ? "border-r" : ""} ${i < 2 ? "border-b" : ""}`}
               >
-                <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#777]">{s.k}</dt>
+                <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted">{s.k}</dt>
                 <dd className="mt-0.5 text-[14px] font-bold leading-snug text-ink">{s.v}</dd>
               </div>
             ))}
             <div className="col-span-2 flex items-center justify-between border-t border-line px-4 py-2.5">
-              <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#777]">Length</dt>
+              <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted">Length</dt>
               <dd className="text-[14px] font-bold text-ink">{rec.lengthFt} ft</dd>
             </div>
           </dl>
@@ -129,6 +130,7 @@ export default function PipeSelector({
           Get Quote for {inches}&quot; Class {rec.classId} on WhatsApp
         </a>
         <p className="mt-3 text-center text-[13px] text-muted">{CONSULTANT_NOTE}</p>
+        <DataSheetLine />
       </div>
     </div>
   );

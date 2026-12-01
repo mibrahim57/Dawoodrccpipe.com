@@ -5,19 +5,22 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        cream: "#FAF7F1",
-        sand: "#F6F2EA",
-        parchment: "#ECE6DA",
-        line: "#ECE3D1",
+        // Light "concrete grey" theme
+        page: "#ECEBE8", // page background
+        alt: "#F5F4F2", // alternate sections, tinted panels
+        footer: "#E2E0DB",
+        line: "#DAD8D3", // borders
+        "line-soft": "#E6E4E0", // inner dividers
         ink: "#1D1D1D",
-        muted: "#6B6B6B",
+        // #666 rather than #6B6B6B: #6B6B6B is 4.47:1 on #ECEBE8 (below WCAG AA 4.5:1); #666 is 4.82:1.
+        muted: "#666666",
         gold: {
           DEFAULT: "#C8901E",
           hover: "#A8730F",
           light: "#E0A93A",
           text: "#8A5F10",
-          tint: "#FBF3E3",
-          edge: "#F0DFBD"
+          tint: "#F4EEE2",
+          edge: "#E5D7B8"
         },
         whatsapp: {
           // Darker than brand #25D366 so white button text meets WCAG AA contrast.

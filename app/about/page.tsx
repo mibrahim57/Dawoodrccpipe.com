@@ -38,7 +38,7 @@ export default function AboutPage() {
         lead="A family-owned manufacturer of ASTM C-76 reinforced cement concrete pipes, supplying contractors, consultants and government bodies across Pakistan."
       />
       <About />
-      <section aria-labelledby="methods-title" className="border-y border-line bg-cream py-16 sm:py-20">
+      <section aria-labelledby="methods-title" className="border-y border-line bg-page py-16 sm:py-20">
         <div className="wrap">
           <p className="eyebrow">How We Make Our Pipes</p>
           <h2 id="methods-title" className="section-title">

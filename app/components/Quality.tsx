@@ -44,7 +44,7 @@ export function QualityCards({ limit }: { limit?: number }) {
 
 export default function Quality() {
   return (
-    <section id="quality" aria-labelledby="quality-title" className="bg-sand py-16 sm:py-20 lg:py-24">
+    <section id="quality" aria-labelledby="quality-title" className="bg-alt py-16 sm:py-20 lg:py-24">
       <div className="wrap">
         <p className="eyebrow">Quality &amp; Testing</p>
         <h2 id="quality-title" className="section-title">
@@ -55,7 +55,7 @@ export default function Quality() {
           consultants.
         </p>
 
-        <div className="my-8 flex flex-col gap-1 rounded-[10px] border border-[#E6D3A8] bg-white px-5 py-4 sm:flex-row sm:items-center sm:gap-4 sm:px-7 sm:py-5">
+        <div className="my-8 flex flex-col gap-1 rounded-[10px] border border-gold-edge bg-white px-5 py-4 sm:flex-row sm:items-center sm:gap-4 sm:px-7 sm:py-5">
           <span className="flex items-center gap-3">
             <Icon name="check" size={26} className="shrink-0 text-gold-text" />
             <b className="text-lg font-bold text-ink sm:text-xl">Manufactured &amp; Tested to ASTM C-76</b>
